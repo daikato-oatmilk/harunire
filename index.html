@@ -655,11 +655,18 @@ details.db .muted a { color: var(--lupine); }
 .rest-bottom { position: absolute; left: 16px; right: 16px; bottom: calc(var(--safe-b) + 28px); display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .rest-cap { margin: 0; min-height: 3.4em; display: flex; align-items: flex-end; justify-content: center; font-size: var(--fs-head-l); font-weight: 600; line-height: 1.7; text-align: center; max-width: 28em; opacity: 0; transition: opacity 1.6s ease; text-wrap: balance; font-family: var(--hand); color: var(--ink); }
 .rest-cap.on { opacity: 1; }
-.rest-cap .in { display: block; background-color: var(--paper); background-image: var(--grain); color: var(--ink); border: 2px solid var(--sumi); border-radius: var(--r-m); box-shadow: var(--shadow); padding: 6px 16px 8px; }
+.rest-cap .in { display: block; color: var(--ink); padding: 0 10px; text-shadow: 0 0 2px rgba(var(--paper-rgb), .95), 0 0 8px rgba(var(--paper-rgb), .9), 0 0 18px rgba(var(--paper-rgb), .75); } /* 2026-11-26（s/sukkiri）：箱をやめて、景色の上に字だけ。紙の色のにじみで読める（夜は、明るい字に暗いにじみ） */
 .rest-cap .cseg { display: inline-block; }
-.rest-meter { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; padding: 5px 12px; background-color: var(--paper); background-image: var(--grain); color: var(--ink); border: 2px solid var(--sumi); border-radius: var(--r-m); box-shadow: var(--shadow); }
-.rest-meter b { width: 120px; height: 5px; border-radius: var(--r-s); overflow: hidden; display: block; background: var(--paper-3); }
-.rest-meter i { display: block; height: 100%; background: #D9EDBE; transition: width 1.2s ease; }
+/* 2026-11-26（s/sukkiri。Daiさん：眺めているだけでいいゲームなので、スッキリさせたい）
+   休む画面の上の札は、細い枠で小さく、1行に。座って少しすると静かに消え、画面に触れると戻る（#rest-ui.calm。ui-rest.js の UI.restPoke）。
+   「心の余裕」の棒は、なくした（満ちた時のひと言だけ） */
+.rest-top { transition: opacity .7s ease; }
+.rest-top .rest-btn { flex: none; white-space: nowrap; font-size: var(--fs-s); font-weight: 600; padding: 5px 12px; border-width: 1.5px; border-color: rgba(var(--sumi-rgb), .5); box-shadow: none; background-color: rgba(var(--paper-rgb), .84); }
+.rest-top .rest-btn[aria-pressed="true"] { background: var(--pine); color: var(--paper); border-color: var(--pine); }
+#rest-ui.calm .rest-top { opacity: 0; }
+#rest-ui.calm .rest-top .rest-btn { pointer-events: none; }
+#rest-ui.calm .rest-top:has(:focus-visible) { opacity: 1; }
+#rest-ui.calm .rest-top:has(:focus-visible) .rest-btn { pointer-events: auto; }
 .rest-breath { position: absolute; left: 50%; top: 40%; width: 128px; height: 128px; margin: -64px 0 0 -64px; display: grid; place-items: center; }
 /* 呼吸のガイド：くっきりした線ではなく、ふちのぼやけた光の輪。正確さより、目をやすめるための目安 */
 .rest-breath i { position: absolute; inset: -8px; border-radius: var(--r-round); transform: scale(.55); background: radial-gradient(circle closest-side, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .14) 48%, rgba(255, 255, 255, .5) 72%, rgba(255, 255, 255, .2) 86%, rgba(255, 255, 255, 0) 100%); box-shadow: 0 0 30px 8px rgba(255, 255, 255, .14); filter: blur(2px); }
@@ -1729,8 +1736,10 @@ details.kmore > .disc-close i { display: none; }
 details.kmore > .disc-close::before { content: ''; flex: none; width: 9px; height: 14px; background: var(--sumi); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
 /* ちくわとがんもの1枚目の、小さな前置き */
 .real-pre { margin: 0 0 8px; font-size: var(--fs-s) !important; line-height: 1.6; color: var(--ink-2); font-family: inherit !important; }
+/* ゲームの中の寄付・里親は物語の中のこと、の1行（UI.storyNote） */
+.story-note { margin: 10px 0 8px; font-size: var(--fs-note); line-height: 1.6; color: var(--ink-3); }
 /* 学校モード：本当の寄付のページへの案内は出さない（kmore.js の realDonateOk も） */
-body.school .real-donate { display: none !important; }
+body.school .real-donate, body.school .fb-link, body.school .share-note { display: none !important; }
 /* ---- 今日のクエストと、見つけたこと図鑑（2026-10-23。src/quest.js） ---- */
 .quest-chip { margin-top: 6px; display: flex; align-items: center; gap: 8px; max-width: 100%; padding: 5px 12px 5px 6px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; background-color: var(--paper); background-image: var(--grain); border: 2px solid var(--sumi); box-shadow: var(--shadow); border-radius: var(--r-m); }
 .quest-chip .qc-ic { flex: none; width: 28px; height: 28px; border-radius: var(--r-round); display: grid; place-items: center; background: var(--hay); color: var(--sumi); }
@@ -2139,7 +2148,7 @@ body.brief #sheet-body .lead-s.open, body.brief #sheet-body p.muted.open { displ
     <div class="rest-vignette"></div>
     <div class="rest-top"><span class="rest-tl"><button type="button" class="rest-btn" id="rest-breath" aria-pressed="false">呼吸に合わせる</button><button type="button" class="rest-btn" id="rest-nagame">眺める</button></span><button type="button" class="rest-btn strong" id="rest-stand">立ち上がる</button></div>
     <div class="rest-breath" id="rest-breath-ring" hidden><i></i><span id="rest-breath-word">吸って</span></div>
-    <div class="rest-bottom" id="rest-bottom"><p class="rest-cap" id="rest-cap" aria-live="polite"></p><div class="rest-meter" id="rest-meter"><span>心の余裕</span><b><i id="rest-fill"></i></b></div></div>
+    <div class="rest-bottom" id="rest-bottom"><p class="rest-cap" id="rest-cap" aria-live="polite"></p></div>
   </div>
   <div id="nagame-ui" hidden>
     <div class="ng-top"><button type="button" class="ng-btn" id="ng-back"><svg><use href="#i-shrink"/></svg><span>もどる</span></button><button type="button" class="ng-btn" id="ng-keep"><svg><use href="#i-camera"/></svg><span>この眺めを残す</span></button></div>
@@ -2182,7 +2191,7 @@ body.brief #sheet-body .lead-s.open, body.brief #sheet-body p.muted.open { displ
   <div id="loading"><span>箱庭を組み立てています</span></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (function () {
 'use strict';
@@ -3500,7 +3509,7 @@ const QUESTS = []; // 今日のクエストの入れ物（2026-10-23。中身は
 /* 版の数字と、更新の記録（0.9.58 から data.js から分けた）。
    同時に動くセッションがあっても、ここを書きかえるのは「取りまとめ」のセッションだけ（docs/recipes/parallel.md） */
 const APP = {
-  version: '0.9.97', label: 'ベータテスト版', date: '2026年11月',
+  version: '0.9.98', label: 'ベータテスト版', date: '2026年11月',
   // ご意見の送り先（claude.ai の外で遊ぶ時も出るように、ゲームの中に持つ）
   // ご意見の送り先（0.9.26 から、メールではなく Google フォーム）
   contact: { form: 'https://docs.google.com/forms/d/e/1FAIpQLSdgJqfHECsHmITqt_SmSiokd6mo9tORm7hHo5p-myaBgJmTpQ/viewform', formName: 'はるにれの丘 ご意見・感想フォーム', dm: 'SNSでつながっている方は、DMでのご意見や感想も歓迎です' },
@@ -3508,6 +3517,7 @@ const APP = {
   try: ['毎日少しだけ開いてみる（日付が変わると、今日できることが4つに戻ります。日曜だけでも遊べます）', '「はじめから」で、はじまりの話から始めてみる（見つけた鶏に名前をつけ、庭へ移るまで、会いに行く）', '「はじめから」で、「若葉の牧場」まで育ててみる', '受け入れの相談で、動物を迎えてみる（受け入れの準備も）', '「行動」の「酪農家の森田さんと話す」で、牛と酪農の手帳を集める', '「運営のお金」で、収入・見通し・整備を見てみる', '下のメニューの「ひと息」から、ベンチ・楽器・夜空のドローンショー', '写真を撮って、アルバムを見る', 'スマホを横にして遊んでみる（左の親指でなぞって歩き、右の親指で見回す）', '週に一度の朝の「今朝のあなたは？」に答えて、休むと、まわりがどう見えてくるかを見る', '「箱庭モード」で、いちばん育った姿を歩く', 'はじめから育てている途中で箱庭モードへ行き、はじめの画面から、育てていた続きに戻ってみる', '右上の四角いボタンで、景色だけを全画面で見る', 'しばらく歩いて、天気や夕暮れが移ろうのを見る', '季節の小さな出来事を探す（春のツバメの巣、秋の赤とんぼ、冬の朝の霜柱など）', '働く人たちに話しかけて、続きのある話を聞く（人によって、間があきます。アルバイトさんは週末に。日記の「人の話」で読み直せます）', '動物のそばでしばらく眺めて、しぐさと気持ちを見つける（動物のカードの「見つけたしぐさ」に、喜怒哀楽ごとに残ります）', '「動物」の画面の「この丘の、これから」で、先の景色の目安を見る', '好きな物を置いたり、季節の備えをしたりして、「動物たちの暮らし」がどう変わるかを見る', '縁側の猫小屋のあたりで、地域猫たちと過ごす（ゆっくりまばたきを返してくれるかも）', 'ちくわとがんもの庭で、横を向いてしゃがみ、じっと待ってみる', '写真を撮った日の日記で、表紙の写真を選び直す', '動物をタップしてなでる。カードからは「ブラッシング」も。性格によって反応が変わります', 'Second Life Sanctuary へ出かけて、ロッティさんと話してみる（門の外のバス停から）', 'スマホで、画面の下のほうをなぞって歩く。左下の「視点」で近く・ふつう・遠く', '今日できることを使いきっても、急がずに、しばらく眺めたり、楽器を弾いたりしてみる', '働く人たちに何度か話しかけて、話し方や話題の違いを見る', '写真を大きく見て「保存する」', '柵の中で、しばらく何もしないで待ってみる', '仲間から離れて、ひとりで過ごしている動物を見つけて、そっと見守る', '昼のあいだ、牛やヤギが敷地のどこまで歩いていくか、しばらく眺める', '「箱庭モード」で、アヒルのなぎと牛のつきが一緒に歩いているところを探す', '夏の晴れた日に、池に入って涼んでいる子を探す', '池のそばのテーブルやベンチに座って、しばらく眺める', '池のふちのカエルに、そっと近づいてみる', '晴れた夜に、空を見上げて星を探す', '「設定」の「続きをファイルに」で続きを保存し、ほかの端末やブラウザで読み込んでみる', '朝、鶏小屋の前の卵を探して、割って鶏たちに返す', '牛のそばで、耳の黄色い耳標を探す（カードには耳の番号）'],
   known: ['古いスマホでは動きが重いことがあります。設定の「かるい表示」を試してください', '音は、画面に一度ふれてから鳴ります。iPhoneは消音モードだと鳴りません', 'アルバムの写真は、その端末にだけ残ります', 'お金や工事の金額は、ゲームのための目安です', '季節・行事・育った姿を変えるボタンは、テスト用です'],
   log: [
+    ['0.9.98', '2026年11月27日', '座って休む画面を、すっきりとしました。ボタンは小さくなり、少しすると消えて、画面に触れると戻ります。下の言葉はなくし、動物たちの何かを見つけた時だけ、その子の上に札が出ます。手前の物は透かさず、指でなぞると向きが、2本の指でつまむと近さが変わるので、鶏のそばまで寄って眺められます。そばに動物がいない時は、しゃがまなくなりました（小さな子が寄ってきて、構ってほしそうな時にしゃがみます）。人見知りの子は、そばでじっと待つと、少しずつ近づいてきます。アヒルのたらいと水遊び場の縁を低くし、アヒルがぴょんと入って浮かぶようになりました。ゲームの中の寄付や里親に「丘の物語の中のことです。本当のお金は動きません」のひとことを添えました。学校モードでは、団体のページへの案内・ご意見のフォーム・写真に添えるリンク・日曜の体調の質問をお休みに。three.js は、中身を確かめてから読むようにしました。'],
     ['0.9.97', '2026年11月14日', '楽器にハンドパンとオカリナが加わりました。「♪ 曲にあわせて」を選ぶと、どこを押しても曲の次の音が鳴ります（赤とんぼ、メリーさんのひつじなど5曲。押す間と強さは、あなたしだい）。ウクレレとギターの音程のずれを直し、どの楽器も本物の仕組みに近い響きに。あなたの見た目は、設定の「あなた」から「もっと細かく選ぶ」で、体つき・背の高さ・ひげ・服の形・くつ・手もと・アクセサリー・色を細かく選べます（今の見た目は、そのままです）。年を重ねた子とのお別れは、朝のひと言から始まり、聞くかどうかを選べます。学校モードでは、お別れはお休みに（先生が設定で出せます）。カードやいきものの事実と言い方を、たくさん直しました。まわりの森が、東京の雑木林らしいクヌギの森になり、入口の大きな木に「ハルニレ　この丘の名前の木」の札が立ちました。夜は、お話や案内、パネルの字が読みやすくなり、パネルを開いたままでも設定へ行けます'],
     ['0.9.96', '2026年11月11日', '画面を見やすくしました。動物をタップすると、その子の小さな名札が出ます。名札を押すとカードが開き、「なでる」でそばへ行きます（近づくたびに出ていた「〜のカードを見る」の札は、なくしました）。夕方と夜は、札もパネルも、空に合わせた落ち着いた色になります。下のメニューは5つになりました（「日記」と「観察」は「ノート」に、「飾る」は「行動」の中に、「設定」は右上のボタンの中に）。パネルの説明は、はじめはたたんであり、題の横の「説明を見る」で出せます。スマホを縦に持った時は、パネルの下の「とじる」を押すか、パネルを下へ引くと閉じます。左上の札は、押すと開き、もう一度押すと閉じます（数字は、言葉にしました）。パネルの題のまわりに、天気の手ざわりが出ます（雨の線、くもりの雲、雪の粒）。'],
     ['0.9.95', '2026年11月9日', 'はじめて会う鶏たちは、まだ少し緊張しています。そばでしゃがんで待つと、気になった子が自分から来て、そっとなでさせてくれます（なでさせてくれるかは、その日の気分でも変わります）。はじめの画面と、はじまりの話を短くしました。日曜の朝の体調は、はじめての日にはたずねず、次の朝からにしました。はじめの案内が終わるまでは、日記やカードに書かずに待ち、終わった時にまとめて書きとめます。その子の好きなことは、好きな物で過ごしているのを見ていた時だけわかります。観察ノートも、立ち止まって、少し長く見ていた時だけ書きこまれます。はじめからいる子たちが来た日を、はるこさんが裏庭で始めた「去年の秋」にそろえました。リンクを送った時の紹介文の「日曜日ごとに」を「毎日」に直しました'],
@@ -7127,6 +7137,7 @@ function camHome(yaw) { CAM.user.pitch = CAM_HOME.pitch; CAM.user.dist = CAM_HOM
 // 遠くまで引くほど、見下ろす角度に、見る中心も丘のまんなかへ。遠くから見ている時は、タップした所へ移動できる（farView）
 function camZoom(f) {
   if (CAM.photo && photoZoom(f)) return;
+  if (typeof UI !== 'undefined' && UI.restZoom && UI.restZoom(f, false)) return; // 休む時（ui-rest.js）：指の所を中心に寄る・離れる（2026-11-26）
   if (CAM.nagame) { CAM.tDist = clamp(CAM.tDist * f, 1.2, 120); INPUT.lastLook = performance.now(); return; } // 眺める時（nagame.js）：見る所はそのまま、寄る・離れるだけ。見下ろす角度も変えない
   CAM.tDist = clamp(CAM.tDist * f, 2.5, Math.max(220, overviewDist()));
   if (CAM.overview && CAM.tDist < 90) CAM.overview = false;
@@ -7144,6 +7155,7 @@ function camZoom(f) {
 function camZoomHand(f, direct) {
   INPUT.lastZoom = performance.now();
   if (CAM.photo && photoZoom(f)) return;
+  if (typeof UI !== 'undefined' && UI.restZoom && UI.restZoom(f, true)) return; // 休む時は、距離も見る所も、その場で（指のとおり）
   const d0 = CAM.tDist;
   camZoom(f);
   if (direct && !CAM.cut && d0 > 0) CAM.dist *= CAM.tDist / d0;
@@ -7494,7 +7506,8 @@ function pwinActors(all) {
 // 円すいの先の太さ（0 で円すいなし。カメラのすぐ前の透かしだけ）
 function camWinR() {
   if (CAM.overview || CAM.dist > 60) return 0;
-  if (typeof UI !== 'undefined' && UI.rest) return UI.rest.mode === 'sky' ? 0 : 2.6; // 休む時：あなたと、まわりの子たちが見えるように（前の UI.occlude のかわり）
+  // 休む時は、透かさない（2026-11-26、Daiさん：手前の物は、向きを変えれば見えたり見えなかったり。花もふつうに見たい）。休む所から「眺める」にした時は、前のまま
+  if (typeof UI !== 'undefined' && UI.rest) return UI.rest.mode === 'sky' || !CAM.nagame ? 0 : 2.6;
   if (CAM.focus) return CAM.winR === undefined ? 1.8 : CAM.winR;
   return 1.6;
 }
@@ -7507,7 +7520,8 @@ function pwinOn() {
   // 円すいの先：ふだんは、あなたの体のまんなか（肩越しの見る所は少し横にずれているので）。寄って見ている時と休む時は、見ている所
   u.pwinA.value.copy(R.camera.position); u.pwinP.value.copy(pl);
   if (CAM.focus || CAM.overview || pl === CAM.target) u.pwinB.value.copy(CAM.target); else u.pwinB.value.set(pl.x, pl.y + 0.85, pl.z);
-  u.pwinK.value.set(PWIN.off ? 0 : 1, camWinR(), Math.max(PWIN.near, photoNear(), CAM.nagame ? Math.min(2.5, CAM.dist * 0.5) : 0), PWIN.cut); // 眺める時は、カメラが木の葉の中に入っても、すぐ前（2.5mまで）を抜く u.pwinS.value = 1;
+  const restNear = typeof UI !== 'undefined' && UI.rest && !CAM.nagame; // 休む時、すぐ前を抜くのは、カメラが物にふれるほど近い時（0.5m）だけ
+  u.pwinK.value.set(PWIN.off ? 0 : 1, camWinR(), Math.max(restNear ? 0.5 : PWIN.near, photoNear(), CAM.nagame ? Math.min(2.5, CAM.dist * 0.5) : 0), PWIN.cut); // 眺める時は、カメラが木の葉の中に入っても、すぐ前（2.5mまで）を抜く u.pwinS.value = 1;
 }
 
 /* ---------------- 入力 ---------------- */
@@ -7678,7 +7692,8 @@ function initInput(canvas, onTap) {
   canvas.addEventListener('pointerdown', (e) => {
     canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
     const stickTaken = [...INPUT.pointers.values()].some((q) => q.zone === 'stick');
-    const zone = stickOn() && e.pointerType !== 'mouse' && stickZone(e.clientX, e.clientY) && !stickTaken ? 'stick' : 'look';
+    const resting = typeof UI !== 'undefined' && UI.rest && !CAM.nagame; // 休む時は歩かないので、どこをなぞっても見回す・ピンチ（2026-11-26。前は、画面の下3分の1が効かなかった）
+    const zone = stickOn() && !resting && e.pointerType !== 'mouse' && stickZone(e.clientX, e.clientY) && !stickTaken ? 'stick' : 'look';
     // ほかの指がもう置かれていたら、どちらの指もタップにはしない（歩きながらの誤タップを防ぐ）
     const multi = INPUT.pointers.size > 0;
     for (const q of INPUT.pointers.values()) q.multi = true;
@@ -7708,7 +7723,7 @@ function initInput(canvas, onTap) {
     const L = lookers();
     if (L.length >= 2) {
       const d = Math.hypot(L[0].x - L[1].x, L[0].y - L[1].y);
-      if (INPUT.pinch > 0) camZoomHand(INPUT.pinch / d, true);
+      if (INPUT.pinch > 0) { INPUT.zoomAt = INPUT.pc; camZoomHand(INPUT.pinch / d, true); INPUT.zoomAt = null; } // 休む時は、指の間を中心に寄る（UI.restZoom）
       INPUT.pinch = d;
       // 眺める時は、2本の指でなぞると、見る所が動く（地図のように。ピンチと一緒にできる）
       const c = { x: (L[0].x + L[1].x) / 2, y: (L[0].y + L[1].y) / 2 };
@@ -7733,7 +7748,7 @@ function initInput(canvas, onTap) {
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     const dy = clamp(e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1), -300, 300);
-    camZoomHand(Math.exp(dy * (e.ctrlKey ? 0.01 : 0.002)), e.ctrlKey); // トラックパッドのピンチは指のとおりに、その場で。ホイールは前と同じ量（0.9.85 の 1.8 倍をこめた数）
+    INPUT.zoomAt = { x: e.clientX, y: e.clientY }; camZoomHand(Math.exp(dy * (e.ctrlKey ? 0.01 : 0.002)), e.ctrlKey); INPUT.zoomAt = null; // トラックパッドのピンチは指のとおりに、その場で。ホイールは前と同じ量（0.9.85 の 1.8 倍をこめた数）
   }, { passive: false });
   window.addEventListener('keydown', (e) => {
     const tag = (e.target && e.target.tagName) || '';
@@ -9595,8 +9610,10 @@ function modelItem(id) {
     case 'climb': part('box', WOOD, 2, 0.5, 1.6, 0, 0.25, 0, g); part('box', WOOD_L, 1.4, 0.5, 1.2, 0.2, 0.75, 0, g); part('box', WOOD, 0.8, 0.5, 0.8, 0.4, 1.25, 0, g); { const r = part('box', WOOD_L, 0.6, 0.08, 2, -1.3, 0.5, 0, g); r.rotation.z = 0.45; } break;
     case 'puzzle': part('box', '#D4A52F', 0.6, 0.5, 0.6, 0, 0.25, 0, g); for (const [x, z] of [[0.31, 0], [0, 0.31]]) part('box', '#3A2E24', x ? 0.02 : 0.14, 0.14, x ? 0.14 : 0.02, x, 0.3, z, g); part('box', '#2F8A87', 0.45, 0.4, 0.45, 0.7, 0.2, 0.2, g); break;
     case 'rope': for (const x of [-1, 1]) part('box', WOOD_D, 0.18, 2.2, 0.18, x, 1.1, 0, g); part('box', WOOD_D, 2.3, 0.18, 0.18, 0, 2.2, 0, g); for (const x of [-0.5, 0, 0.5]) part('cyl6', '#D8C08A', 0.08, 1.2, 0.08, x, 1.5, 0, g); break;
-    case 'pool': part('cyl12', '#8A7A68', 2.4, 0.3, 2.4, 0, 0.1, 0, g); { const w = new THREE.Mesh(G3.cyl12, NM.water); w.scale.set(2.2, 0.1, 2.2); w.position.y = 0.22; g.add(w); } break;
-    case 'floatveg': part('cyl12', '#9AA4A8', 1.6, 0.5, 1.6, 0, 0.25, 0, g); { const w = new THREE.Mesh(G3.cyl12, NM.water); w.scale.set(1.45, 0.1, 1.45); w.position.y = 0.46; g.add(w); } for (let i = 0; i < 7; i++) part('box', '#7BB14A', 0.18, 0.04, 0.12, Math.cos(i) * 0.45, 0.53, Math.sin(i * 1.7) * 0.45, g); break;
+    // 水の道具は、縁を低く（2026-11-27、Daiさん：高すぎてアヒルが入れない）。アヒルが入る水場の縁は、立っている所から 22cm まで（RSPCA welfare standards for domestic/common ducks、2015、FW 2.19）。
+    // 縁と水面は 20cm。片側に、平たい踏み石（10cm）。アヒルは、ぴょんと入って浮かぶ（actors.js の DIP_WATER）
+    case 'pool': part('cyl12', '#8A7A68', 2.4, 0.25, 2.4, 0, 0.075, 0, g); { const w = new THREE.Mesh(G3.cyl12, NM.water); w.scale.set(2.2, 0.1, 2.2); w.position.y = 0.15; g.add(w); } part('cyl6', '#A9A196', 0.55, 0.1, 0.45, 0, 0.05, 1.42, g); break;
+    case 'floatveg': part('cyl12', '#9AA4A8', 1.6, 0.2, 1.6, 0, 0.1, 0, g); { const w = new THREE.Mesh(G3.cyl12, NM.water); w.scale.set(1.45, 0.1, 1.45); w.position.y = 0.15; g.add(w); } for (let i = 0; i < 7; i++) part('box', '#7BB14A', 0.18, 0.04, 0.12, Math.cos(i) * 0.45, 0.2, Math.sin(i * 1.7) * 0.45, g); part('cyl6', '#A9A196', 0.5, 0.1, 0.4, 0, 0.05, 0.98, g); break;
     case 'dustbath': for (const [x, z, r] of [[0, 0.9, 0], [0, -0.9, 0], [0.9, 0, 1], [-0.9, 0, 1]]) { const p = part('box', WOOD, 1.9, 0.25, 0.14, x, 0.12, z, g); if (r) p.rotation.y = Math.PI / 2; } part('box', '#D9C690', 1.7, 0.1, 1.7, 0, 0.06, 0, g); break;
     case 'ball': part('sph', '#2F8A87', 0.9, 0.9, 0.9, 0, 0.45, 0, g); part('sph', '#F4F5EF', 0.92, 0.2, 0.92, 0, 0.45, 0, g); break;
     case 'haynet': // 干し草の棚：すき間に頭が入らない細い格子（ヤギと羊にも。ネットはヤギの首にからまるおそれ。レビュー4）
@@ -13654,7 +13671,7 @@ function seaGeese(dt, t) {
   Gs.x += Gs.vx * dt; Gs.z += Gs.vz * dt;
   Gs.grp.position.set(Gs.x, Gs.y, Gs.z);
   for (const b of Gs.birds) { const a = Math.sin(t * 3.6 + b.ph) * 0.42; b.m.wings[0].rotation.z = a; b.m.wings[1].rotation.z = -a; }
-  if (!Gs.said && Gs.z > -150) { Gs.said = true; if (UI.rest && UI.rest.mode !== 'sky' && !UI.rest.nextLine) UI.rest.nextLine = 'ふと見上げると、高い空をカワウの列が飛んでいきます'; }
+  if (!Gs.said && Gs.z > -150) Gs.said = true; // 休む時の「カワウの列が飛んでいきます」の言葉は、なくした（2026-11-26、Daiさん：空の様子は、見ればわかる）
   if (Gs.z > 300) { Gs.on = false; Gs.grp.visible = false; }
 }
 
@@ -14931,19 +14948,28 @@ function updatePlayer(dt) {
   crouchPose(p);
   umbrellaPose(p, dt);
 }
-/* ---------- しゃがむ（0.9.45）：小さな子（鶏・アヒル・七面鳥・ウサギ・猫）のそばや、その子たちの庭の中で立ち止まると、
+/* ---------- しゃがむ（0.9.45）：小さな子（鶏・アヒル・七面鳥・ウサギ・猫）のそばで立ち止まると、
    少しして、片ひざをついてしゃがむ。目線が近くなり、カメラも低くなる。歩きだすと立ち上がる。ボタンは出さない ---------- */
 const CROUCH_SP = new Set(['chicken', 'duck', 'turkey', 'rabbit', 'cat', 'dog']);
+// アヒルが入って浮かぶ水の道具：水面の高さ（地面から）と、入る所の広さ（まんなかから）。models.js の形と合わせる
+const DIP_WATER = { floatveg: { y: 0.2, r: 0.3 }, pool: { y: 0.2, r: 0.55 } };
+// 2026-11-27（Daiさん）：自然にしゃがむのは、小さな子が 1.5m 以内に寄ってきて、構ってほしいとわかった時だけ
+// （こちらへ来た・そばにいる・靴をつつく・頭をこすりつける・ゆっくりまばたき・自分から来てくれた）。前は、3.2m 以内の子や、庭の中なら 9m 先の子のためにもしゃがんだ。
+// 「しゃがんで、待ってみましょう」と案内して待っている時は、前のまま（はじめの週の nadeWait は 9m、ちくわは 5m まで。ui-world.js）。休む時の草の上は、ui-rest.js
+const CROUCH_WANT = new Set(['nearPlayer', 'toPlayer', 'shoe', 'toShoe', 'bunt', 'toBunt', 'blink']);
+// そばで、じっと待っている：しゃがんでいるか、3秒より長く立ち止まっている（歩く・なでる・弾く・座る時はちがう）。
+// 人見知りの子や小さな子が、寄ってきやすい（2026-11-27、Daiさん。前はしゃがんでいる時だけ。自分からはしゃがめなくなったので）
+function quietWait(p) { return !!p.crouch || (!p.moving && (p.stillT || 0) > 3 && !p.petting && !p.playing && !p.sitting); }
 function crouchTarget(p) {
-  let best = null, bd = 3.2;
-  for (const e of ACT.animals) { if (!CROUCH_SP.has(e.a.sp)) continue; const d = Math.hypot(e.x - p.x, e.z - p.z); if (d < bd) { bd = d; best = e; } }
-  if (best) return best;
-  // 小さな子の庭の中なら、少し離れていても（その庭の子のほうを向く）
-  for (const k of ['chicken', 'duck', 'turkey', 'rabbit']) {
-    const Z = ZONES[k]; if (!Z || G.stage < Z.stage || !inRect(p.x, p.z, Z.rect)) continue;
-    let b2 = null, d2 = 9; for (const e of ACT.animals) { if (e.a.sp !== k) continue; const d = Math.hypot(e.x - p.x, e.z - p.z); if (d < d2) { d2 = d; b2 = e; } }
-    if (b2) return b2;
+  let best = null, bd = 1.5;
+  const now = performance.now();
+  for (const e of ACT.animals) {
+    if (!CROUCH_SP.has(e.a.sp) || !(CROUCH_WANT.has(e.state) || now - (e.cameT || -1e9) < 20000)) continue;
+    const d = Math.hypot(e.x - p.x, e.z - p.z); if (d < bd) { bd = d; best = e; }
   }
+  if (best) return best;
+  const W0 = UI.nadeW; if (W0 && !W0.sent) { const e = ACT.animals.find((x) => x.a.id === W0.id); if (e && Math.hypot(e.x - p.x, e.z - p.z) < 9) return e; }
+  const CW = UI.crouchWait; if (CW && now < CW.until) { const e = ACT.animals.find((x) => x.a.id === CW.id); if (e && Math.hypot(e.x - p.x, e.z - p.z) < 5) return e; }
   return null;
 }
 function crouchTick(p, dt, going) {
@@ -15632,8 +15658,8 @@ function catThink(e) {
     if (prev === 'nearPlayer' && a.trust >= 3 && a.personality !== '人見知り' && Math.random() < 0.6) { const d = dP || 1; go(P.x + (e.x - P.x) / d * 0.5, P.z + (e.z - P.z) / d * 0.5, 'toBunt', 5); return; }
     e.state = 'blink'; e.target = null; e.timer = rand(3.5, 5); return;
   }
-  // しゃがんでいると、寄ってきやすい（0.9.45）
-  if (calm && dP > 2.4 && dP < 10 && a.trust >= (P.crouch ? 2 : 3) && Math.random() < 0.16 * (0.5 + T.soc) * (P.crouch ? 1.8 : 1)) { e.state = 'toPlayer'; e.target = [P.x, P.z]; e.keep = 0; e.timer = 12; e.tailUp = true; return; }
+  // そばで、じっと待っていると、寄ってきやすい（0.9.45。2026-11-27 から、立ったまま待つ時も）
+  if (calm && dP > 2.4 && dP < 10 && a.trust >= (quietWait(P) ? 2 : 3) && Math.random() < 0.16 * (0.5 + T.soc) * (quietWait(P) ? 1.8 : 1)) { e.state = 'toPlayer'; e.target = [P.x, P.z]; e.keep = 0; e.timer = 12; e.tailUp = true; return; }
   if (dP < 6 && a.trust >= 2 && Math.random() < 0.12) { e.state = 'blink'; e.target = null; e.timer = rand(3.5, 5); return; }
   const L = [], add = (k, w) => { if (w > 0) L.push([k, w]); };
   const nap = ph === 'noon' || ph === 'afternoon', dusk = ph === 'morning' || ph === 'evening';
@@ -15885,7 +15911,7 @@ function animalThink(e) {
     }
   }
   // 性格ごとのしぐさ
-  if (!quar && pers === '人見知り' && dP < 16 && a.trust < 7 && roll < (bp && dB < 6 ? 0.12 : 0.35) * (P.crouch && CROUCH_SP.has(sp) ? 0.5 : 1) * (day1 ? 2 : 1)) {
+  if (!quar && pers === '人見知り' && dP < 16 && a.trust < 7 && roll < (bp && dB < 6 ? 0.12 : 0.35) * (quietWait(P) && CROUCH_SP.has(sp) ? 0.5 : 1) * (day1 ? 2 : 1)) {
     // 仲良しのかげ（なければ少し離れた所）から、こちらをうかがう
     const f = mateOf(e, e.friend) ? e.friend : null, bx = f ? f.x : e.x, bz = f ? f.z : e.z;
     const dx = bx - P.x, dz = bz - P.z, dd = Math.hypot(dx, dz) || 1, want = Math.max(rand(6, 9), dd);
@@ -15914,8 +15940,8 @@ function animalThink(e) {
   }
   // 夏の牛と豚は、日なたでじっとしない（暑さに弱い。レビュー4）
   if (!quar && T.sun && WS.weather === 'sunny' && SKY.night < 0.3 && roll < 0.2 && !(G.season === 'summer' && (sp === 'cow' || sp === 'pig'))) { e.state = 'bask'; e.target = null; e.timer = rand(10, 20); return; }
-  // しゃがんで待っていると、小さな子は寄ってきやすい（人見知りの子も、少しだけ。0.9.45）
-  const low = P.crouch && CROUCH_SP.has(sp) && dP < 9;
+  // そばで、じっと待っていると、小さな子は寄ってきやすい（人見知りの子も、少しだけ。0.9.45。2026-11-27 から、立ったまま待つ時も）
+  const low = quietWait(P) && CROUCH_SP.has(sp) && dP < 9;
   const near0 = pers === 'あまえんぼう' || a.mine ? 16 : 12, appChance = 0.4 + T.cur * 0.3 + (pers === 'あまえんぼう' ? 0.25 : 0) + (low ? 0.25 : 0) + (day1 && a.key !== 'azuki' ? 0.35 : 0) + (a.mine ? 0.3 : 0); // a.mine：あなたが見つけた子は、寄ってきやすい（hajimari.js）
   if (dP < near0 && a.trust >= need - (low ? 1 : 0) && roll < appChance && (roam ? pointInOutline(W.perimIn, P.x, P.z) : inRect(P.x, P.z, [r[0] - 3, r[1] + 3, r[2] - 3, r[3] + 3]))) {
     e.target = [clamp(P.x, r[0] + 0.6, r[1] - 0.6), clamp(P.z, r[2] + 0.6, r[3] - 0.6)]; e.state = 'toPlayer'; e.timer = rand(6, 10);
@@ -16201,7 +16227,17 @@ function updateAnimals(dt, time) {
     // 同じ場所で暮らす仲間と重ならない（鼻を寄せている相手とは、少し近くてよい）
     if (e.state !== 'sleep') e.atSlot = null;
     if (e.atSlot) { e.x = e.atSlot.x; e.z = e.atSlot.z; e.heading = e.atSlot.h; }
-    if (!sliding && !e.atSlot) for (const o of ACT.animals) {
+    // アヒルは、たらいや水遊び場に、ぴょんと入って浮かぶ（使い終わると、もとの所へ出る）。2026-11-27、Daiさん：水遊び場が高すぎて、アヒルが入れない
+    const dipIt = a.sp === 'duck' && e.state === 'use' && e.item && DIP_WATER[e.item.id] ? e.item : null;
+    if (dipIt && !e.dip) { const r = DIP_WATER[dipIt.id].r * Math.sqrt(Math.random()), h = rand(0, 6.28); e.dip = { x0: e.x, z0: e.z, k: 0, ox: Math.cos(h) * r, oz: Math.sin(h) * r }; }
+    if (e.dip) {
+      const D = e.dip; if (dipIt) D.it = dipIt;
+      D.k = clamp(D.k + (dipIt ? dt : -dt) * 1.3, 0, 1);
+      const s = smooth(D.k); e.x = D.x0 + (D.it.x + D.ox - D.x0) * s; e.z = D.z0 + (D.it.z + D.oz - D.z0) * s;
+      if (D.k > 0 && D.k < 1) moving = true;
+      if (D.k <= 0 && !dipIt) e.dip = null;
+    }
+    if (!sliding && !e.atSlot && !e.dip) for (const o of ACT.animals) {
       if (!mateOf(e, o) || o.atSlot) continue;
       const dx = e.x - o.x, dz = e.z - o.z, d2 = dx * dx + dz * dz, min = petOf(a) ? 0.3 : (SPECIES[o.a.sp].reach + sp.reach) * (e.partner === o || e._bond === o ? 0.24 : 0.32);
       if (d2 < min * min && d2 > 0.0001) { const d = Math.sqrt(d2), push = (min - d) * 0.5; e.x += dx / d * push; e.z += dz / d * push; }
@@ -16214,13 +16250,14 @@ function updateAnimals(dt, time) {
       const inSh = inRect(e.x, e.z, [sh[0] - 1.2, sh[1] + 1.2, sh[2] - 1.2, sh[3] + 1.2]) || (e.target && inRect(e.target[0], e.target[1], sh)) || (ho && inRect(e.x, e.z, [ho[0] - 1, ho[1] + 1, ho[2] - 1, ho[3] + 1])) || (typeof SHL !== 'undefined' && SHL.list.some((h) => inRect(e.x, e.z, h.rect)));
       const gg = gridOf(a);
       const wet = inPond(e.x, e.z, -1.6) && (a.sp === 'duck' || e.state === 'wade' || e.state === 'toWade' || (e.target && inPond(e.target[0], e.target[1])));
-      if (!inSh && !wet && !roamFree(e.x, e.z, gg)) { const c = roamClamp(e.x, e.z, gg), k = Math.min(1, dt * 6); e.x += (c[0] - e.x) * k; e.z += (c[1] - e.z) * k; }
+      if (!inSh && !wet && !e.dip && !roamFree(e.x, e.z, gg)) { const c = roamClamp(e.x, e.z, gg), k = Math.min(1, dt * 6); e.x += (c[0] - e.x) * k; e.z += (c[1] - e.z) * k; }
     } else { const cl = clampToAreas(AR, e.x, e.z); e.x = cl[0]; e.z = cl[1]; }
     e.lane = AR.lane >= 0 && (areaOf(AR, e.x, e.z) === AR.lane || !!(e.wp && e.wp.length > 1));
-    if (!sliding) unstickCheck(e, dt, AR);
+    if (!sliding && !e.dip) unstickCheck(e, dt, AR);
     // 高さ（アヒルは池で泳ぐ）
     let y = walkH(e.x, e.z), swim = false;
     if (a.sp === 'duck' && inPond(e.x, e.z, 0.4)) { y = WATER_Y - 0.12; swim = true; }
+    if (e.dip) { const s = smooth(e.dip.k); y += (DIP_WATER[e.dip.it.id].y - 0.12) * s + Math.sin(Math.PI * s) * 0.2; swim = s > 0.6; } // 縁をこえる時は、少しはねて
     // 止まり木や棚の上へ、ぴょんと上がる（降りる時も）
     { const lt = e.atSlot ? e.atSlot.y : petOf(a) && inRect(e.x, e.z, ENGAWA.rect) ? ENGAWA.y : 0; e.lift = (e.lift || 0) + (lt - (e.lift || 0)) * Math.min(1, dt * 7); if (Math.abs(e.lift - lt) < 0.005) e.lift = lt; y += e.lift; }
     e.m.root.position.set(e.x, y, e.z); e.m.root.rotation.y = e.heading;
@@ -16295,7 +16332,7 @@ function animAnimal(e, moving, swim, dt, time) {
   const ease = (key, v, k) => { an[key] = (an[key] || 0) + (v - (an[key] || 0)) * Math.min(1, dt * k); return an[key]; };
   // 首：上下（食べる、見上げる）と、左右（見回す、羽づくろい）
   let headT = 0, yawT = 0;
-  if (st === 'graze' || st === 'eat' || st === 'grazeStep' || st === 'shoe' || st === 'mudPlay' || (st === 'wade' && Math.sin(time * 0.7 + e.phase) > 0.4)) headT = m.kind === 'bird' ? (Math.sin(time * 9 + e.phase) > 0.3 ? 0.9 : 0.1) : 0.85;
+  if (st === 'graze' || st === 'eat' || st === 'grazeStep' || st === 'shoe' || st === 'mudPlay' || (st === 'wade' && Math.sin(time * 0.7 + e.phase) > 0.4) || (st === 'use' && swim && Math.sin(time * 0.8 + e.phase) > 0.1)) headT = m.kind === 'bird' ? (Math.sin(time * 9 + e.phase) > 0.3 ? 0.9 : 0.1) : 0.85;
   if (st === 'sleep') headT = 0.35;
   /* ドローンショーの夜も、動物は空を見上げない（レビュー4） */
   if (st === 'look' && still) { headT = -0.2; yawT = e.lookYaw !== undefined ? e.lookYaw : Math.sin(time * 0.8 + e.phase) * 0.75; }
@@ -17536,7 +17573,7 @@ const DEFAULT_MIX = { 1: ['donate', 'help', 'nature'], 2: ['donate', 'help', 'co
 const EVENT_SEASON = { tanabata: 'summer', wetlands: 'winter', wildlife: 'spring', forest: 'spring', water: 'spring', earthday: 'spring', donkeyday: 'spring', birdweek: 'spring', beeday: 'spring', biodiversity: 'spring', envday: 'summer', oceansday: 'summer', foodday: 'autumn', soilday: 'winter', newyear: 'winter', setsubun: 'winter', hanami: 'spring', chickenday: 'spring', shearing: 'spring', natsumatsuri: 'summer', plantmilk: 'summer', aigo: 'autumn', tsukimi: 'autumn', farmday: 'autumn', animalday: 'autumn', halloween: 'autumn', veganday: 'autumn', kanshasai: 'autumn', rightsday: 'winter', christmas: 'winter' };
 const PERSON_LINE = {
   '好奇心旺盛': '新しいものを見つけると、まず近づいて確かめます。', 'おだやか': 'いつも落ち着いていて、そばにいると時間がゆっくり流れます。',
-  'のんびり': '急ぐことはありません。日なたが好きです。', '人見知り': 'まだ少し距離があります。しゃがんで待つと、少しずつ近づいてきます。',
+  'のんびり': '急ぐことはありません。日なたが好きです。', '人見知り': 'まだ少し距離があります。そばで、じっと待つと、少しずつ近づいてきます。',
   'あまえんぼう': '人の姿が見えると、そばに来てなでてもらうのを待っています。', 'いたずら好き': '柵の結び目や上着のボタンが気になって仕方ありません。',
   'にぎやか': '朝から元気に鳴いて、みんなを起こします。', 'ゆっくり近づいてくる': '呼ばれると、少し間をおいてから歩いてきます。',
 };
@@ -20723,8 +20760,9 @@ const UI = {
     UI.stickCheck();
   },
   renderFallback(c) {
-    let h = '<p class="lead-s">ごめんなさい。この画面を、うまく表示できませんでした。下のボタンの Google フォームから、どの画面だったかを知らせてもらえると、直せます。</p>';
-    h += `<div class="btn-row">${UI.formLink('small')}</div>`;
+    let h = schoolOn() ? '<p class="lead-s">ごめんなさい。この画面を、うまく表示できませんでした。</p>'
+      : '<p class="lead-s">ごめんなさい。この画面を、うまく表示できませんでした。下のボタンの Google フォームから、どの画面だったかを知らせてもらえると、直せます。</p>';
+    if (!schoolOn()) h += `<div class="btn-row">${UI.formLink('small')}</div>`;
     if (c.name === 'evening') h += '<div class="sticky-foot btn-row"><button class="btn primary" data-act="next-visit">閉じる</button></div>';
     else if (c.name === 'morning') h += '<div class="sticky-foot btn-row"><button class="btn primary" data-act="morning-go">今日もはじめましょう</button></div>';
     return { title: { evening: '今日の日記', morning: '今日の訪問' }[c.name] || '', html: h, keepScroll: false };
@@ -20979,6 +21017,7 @@ Object.assign(UI, {
         h += okA.map((x) => actBtn(x[0], x[1])).join('');
         h += slsActHtml(); // Second Life Sanctuary へ（sls.js）
         if (noA.length) h += `<details class="more-acts"${okA.length ? '' : ' open'}><summary>${okA.length ? `まだできないこと（${noA.length}）` : `行動の一覧（${noA.length}）`}</summary>${noA.map((x) => actBtn(x[0], x[1])).join('')}</details>`;
+        if (all.some((x) => x[0].type === 'donate')) h += UI.storyNote();
       } else if (tab === 'build') {
         if (!hk) h += handsRow();
         h += UI.buildHtml();
@@ -21206,7 +21245,7 @@ Object.assign(UI, {
       if (!a.sponsor && !comm) help.push(`<button class="btn small" data-act="sponsor" data-id="${a.id}" ${(!hk && G.hands < 1) ? 'disabled' : ''}>里親になる</button>`);
       if (y) help.push(`<button class="btn small" data-act="anniv" data-id="${a.id}" ${G.flags['anniv' + a.id + G.date.slice(0, 4)] || (!hk && G.hands < 1) ? 'disabled' : ''}>来た日をお祝い</button>`);
       if (!comm && !(G.nameSigns || []).includes(a.key)) help.push(`<button class="btn small" data-act="sign" data-id="${a.id}" ${(!hk && G.hands < 1) ? 'disabled' : ''}>名前の看板を作る</button>`);
-      if (help.length) h += fold('cheer', 'i-flower', '応援する', y ? '来た日のお祝いも' : '里親・名前の看板', `${hk ? '' : '<p class="muted u-m-0-0-8">どれも、今日できることを1回分つかいます。</p>'}<div class="ac-help">${help.join('')}</div>`);
+      if (help.length) h += fold('cheer', 'i-flower', '応援する', y ? '来た日のお祝いも' : '里親・名前の看板', `${hk ? '' : '<p class="muted u-m-0-0-8">どれも、今日できることを1回分つかいます。</p>'}<div class="ac-help">${help.join('')}</div>${!a.sponsor && !comm ? UI.storyNote() : ''}`);
       // からだと記録：体調・出身・来た日・耳の番号、牛の世話メモ、種のカード
       let rec = `<dl class="ac-facts"><dt>体調とケア</dt><dd>${esc(a.health)}${q ? '<span class="pill q">検疫中：あと少しで区画の仲間に</span>' : ''}${diet ? `<span>体重が少し増えたので、おやつはお休み中（あと${G.pigDiet.until - G.turn}週）</span>` : ''}</dd>`;
       rec += `<dt>来た日</dt><dd>${fmtDate(a.arrived, true)}</dd>`;
@@ -21259,7 +21298,7 @@ Object.assign(UI, {
       // あなたの見た目：はじめの画面に戻るの次に、顔の絵つきの大きなボタンで
       h += UI.profileBtn(); // あなた：見た目と呼び名（0.9.54。0.9.83 で称号から呼び名に）
       // ご意見は、すべて Google フォームで（押すと、そのままフォームが開く）
-      h += `<div class="sec tester"><h3>${APP.label}　${APP.version}</h3><p class="muted">遊んでくださって、ありがとうございます。気づいたことは、何でも送ってください。</p>${UI.formLink('small primary')}<p class="muted">Google フォームが開きます。</p></div>
+      h += `<div class="sec tester"><h3>${APP.label}　${APP.version}</h3>${schoolOn() ? '' : `<p class="muted">遊んでくださって、ありがとうございます。気づいたことは、何でも送ってください。</p>${UI.formLink('small primary')}<p class="muted">Google フォームが開きます。</p>`}</div>
         ${CATDB.canEdit ? `<div class="sec"><h3>ゲームの管理</h3><p class="muted">編集できる人だけに見えます。アバターの部品を足したり、動物の似顔絵を差しかえたりできます。</p><button class="btn small" data-act="open" data-v="avadmin">部品と似顔絵を管理する</button></div>` : ''}
         <div class="sec"><h3>サンクチュアリの名前</h3>
           <div class="name-row"><input id="sanct-name" type="text" maxlength="12" value="${esc(GAME.placeName())}" aria-label="サンクチュアリの名前" autocomplete="off"><span class="suffix">サンクチュアリ</span></div>
@@ -21548,7 +21587,7 @@ Object.assign(UI, {
       h += `<button class="act" data-act="hire" data-id="${k}" ${av.ok ? '' : 'disabled'}><span class="ic" style="background:${col}">${ico(icon)}</span><span class="tx"><strong>${name}</strong><span>${desc}</span>${av.ok ? '' : `<span class="pill warn">${esc(av.why)}</span>`}</span><span class="cost">人手 ＋${TEAM[k].add}<br>月${yenShort(GAME.salary(k))}${hk ? '' : '<br>1回分'}${extra && !hk ? `<em>${extra}</em>` : ''}</span></button>`;
     }
     h += '</div>';
-    if (!hk) h += `<div class="sec"><h3>毎月の支えを増やすには</h3><ul class="checks fund">
+    if (!hk) h += `<div class="sec"><h3>毎月の支えを増やすには</h3>${UI.storyNote()}<ul class="checks fund">
       <li class="${G.monthly.on ? 'ok' : 'no'}">${ico(G.monthly.on ? 'i-check' : 'i-coin')}<b>あなたの継続寄付（月${yen(FIN.income.you)}）</b><span>${G.monthly.on ? '続いています' : '「あなた」から始められます　<button data-act="go-tab" data-v="life">行く</button>'}</span></li>
       <li class="${G.donors ? 'ok' : 'no'}">${ico(G.donors ? 'i-check' : 'i-coin')}<b>新しい継続寄付（1人 月${yen(FIN.income.donor)}）</b><span>SNSでの紹介や食事会で、申し込んでくれる人が増えます（今 ${G.donors}人）　<button data-act="go-tab" data-v="life">行く</button></span></li>
       <li class="${G.animals.some((a) => a.sponsor) ? 'ok' : 'no'}">${ico(G.animals.some((a) => a.sponsor) ? 'i-check' : 'i-coin')}<b>里親（1頭 月${yen(FIN.income.sponsor)}）</b><span>動物のカードから「里親になる」　<button data-act="go-tab" data-v="animals">行く</button></span></li>
@@ -21598,7 +21637,10 @@ Object.assign(UI, {
 
   /* ---------- ご意見 ---------- */
   // ご意見は、すべて Google フォームで（0.9.43 で、以前のゲームの中からの声を読む画面は外した。データベースの feedback は空）。押すと、そのままフォームが開く
-  formLink(cls, label) { return `<a class="btn ${cls || ''} fb-link" href="${esc(APP.contact.form)}" target="_blank" rel="noopener">${ico('i-doc')}${label || 'ご意見・不具合を送る'}</a>`; },
+  // ゲームの中の寄付・里親・お金は、物語の中のこと（本当の寄付と混ざらないように、同じ1行をどこでも。2026-11-17、レビュー5）
+  storyNote() { return '<p class="story-note">ここでの寄付や里親は、丘の物語の中のことです。本当のお金は動きません。</p>'; },
+  // 学校モードでは出さない（子どもが、名前や文を外へ送らないように。2026-11-17、レビュー5）
+  formLink(cls, label) { if (schoolOn()) return ''; return `<a class="btn ${cls || ''} fb-link" href="${esc(APP.contact.form)}" target="_blank" rel="noopener">${ico('i-doc')}${label || 'ご意見・不具合を送る'}</a>`; },
   /* ---------- 牛と酪農の手帳・森田さん ---------- */
   srcLinks(keys) { return `<ul class="srcs">${keys.map((k) => SRC[k]).filter(Boolean).map((x) => `<li>出典：<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul>`; },
   cowbookHtml() {
@@ -21702,6 +21744,7 @@ Object.assign(UI, {
   incomeHtml() {
     const v = GAME.incomeView(), f = v.f, on = v.cats.filter((c) => c.amount > 0);
     let h = `<p class="lead-s">毎月の支えは、どこから届いているか。色の帯の長さが、それぞれの割合です。</p>`;
+    h += UI.storyNote();
     h += `<div class="inc-bar" role="img" aria-label="収入の内訳">${on.map((c, i) => `<i style="flex:${Math.max(c.amount, f.inc * 0.012)};background:${c.color}" title="${esc(c.name)} ${yen(c.amount)}"></i>`).join('')}</div>`;
     h += `<ul class="inc-legend">${on.map((c) => `<li><i style="background:${c.color}"></i><span>${esc(c.name)}</span><b class="num">${yen(c.amount)}</b><small>${Math.round(c.share * 100)}%</small></li>`).join('')}</ul>`;
     for (const c of v.cats) {
@@ -22019,6 +22062,7 @@ Object.assign(UI, {
       GAME.respectAnimal(e.a); focusAnimal(e, 15000);
       const d = Math.hypot(P.x - e.x, P.z - e.z) || 1;
       if (d > 3) { const g = Math.min(d - 2.6, d); movePlayerTo(P.x + (e.x - P.x) / d * g, P.z + (e.z - P.z) / d * g, { silent: true, reach: 0.4 }); }
+      UI.crouchWait = { id: e.a.id, until: performance.now() + 90000 }; // 案内したので、少し離れていても、しゃがむ（actors.js の crouchTarget。2026-11-27）
       UI.toast(`${e.a.name}は、まだ人が少しこわいようです。そばで、横を向いてしゃがんで、待ってみましょう。${e.a.name}のほうから来てくれるかもしれません`, 'friends', null, { animal: e.a.id });
       if (!G.cards.shyDog && unlockCard('shyDog')) GAME.save();
       return;
@@ -22357,6 +22401,7 @@ Object.assign(UI, {
   tap(cx, cy) {
     UI._tapAt = performance.now();
     if (CAM.nagame) { UI.nagamePoke(); return; } // 眺める時のタップは、ボタンを出す・しまうだけ
+    if (UI.rest && $('#music-ui').hidden && $('#photo-ui').hidden) { UI.restPoke(); return; } // 休む時も、上の札を出す・しまうだけ（2026-11-26）
     if (UI.zenOn) { const gi = screenRay(cx, cy).intersectObject(TER.mesh, false)[0]; if (gi) movePlayerTo(gi.point.x, gi.point.z); return; }
     if (!$('#photo-ui').hidden) { if (UI.photoFrame === 'none') UI.photoFocus(cx, cy); return; }
     if (!$('#music-ui').hidden) { UI.musicExtra(!$('#music-ui').classList.contains('extra')); return; }
@@ -22527,6 +22572,7 @@ Object.assign(UI, {
         // 新しいしぐさは、立ち止まって、しばらく眺めている時だけ。1日に見つかる数にも、ゆとりを（0.9.37）
         if (fresh && (now - e.behS < BEH_PACE.dwell || P.moving || !UI.behFindable(e, b, k))) continue;
         if (d > (fresh ? BEH_PACE.range : 6.5) * YB.reach || (!fresh && day[k] === G.turn)) continue;
+        if (!fresh && UI.rest) continue; // 休む時は、新しく見つけた時だけ（2026-11-26、Daiさん：メッセージは、動物たちの何かを見つけた時だけ）
         if (now - UI.behLast < (fresh ? 14000 : 45000) * YB.gap || (fresh && now - (UI.behNewAt || 0) < BEH_PACE.gap * YB.gap)) continue;
         const sc = toScreen(e.x, e.m.root.position.y + 1, e.z);
         if (!sc.vis || sc.x < 30 || sc.x > window.innerWidth - 30 || sc.y < 90 || sc.y > window.innerHeight - 120) continue;
@@ -23289,7 +23335,7 @@ Object.assign(UI, {
     const ph = G.photos.find((x) => x.id === id) || (UI._lastShot ? { url: UI._lastShot, date: G.date, id: 'new' } : null); if (!ph) return;
     const name = `harunire_${String(ph.date || G.date).replace(/-/g, '')}_${ph.id}.jpg`;
     // ひとことを添えるか（0.9.50。B3）：送る人が選ぶ。送っても、ゲームの中では何も増えない
-    const sn = $('#modal .share-note input'), note = sn && sn.checked ? `はるにれの丘で撮りました\n${SITE_URL}` : null; UI._shareNote = !!note;
+    const sn = $('#modal .share-note input'), note = sn && sn.checked && !schoolOn() ? `はるにれの丘で撮りました\n${SITE_URL}` : null; UI._shareNote = !!note;
     const m = /^data:([^;]+);base64,(.*)$/.exec(ph.url || ''); if (!m) return;
     const bin = atob(m[2]), buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
     const blob = new Blob([buf], { type: 'image/jpeg' });
@@ -23304,7 +23350,7 @@ Object.assign(UI, {
   },
   // スマホで、保存のしかたを一行で（共有の画面が使える時）
   // 写真を送る時の、ひとこと（共有の画面が使える時だけ。はじめは添えない）
-  shareNoteHtml() { return !window.claude && IS_TOUCH && navigator.share && navigator.canShare ? `<label class="share-note"><input type="checkbox"${UI._shareNote ? ' checked' : ''}><span>ひとことを添えて送る<small>「はるにれの丘で撮りました」と、遊べるページのリンク</small></span></label>` : ''; },
+  shareNoteHtml() { return !schoolOn() && !window.claude && IS_TOUCH && navigator.share && navigator.canShare ? `<label class="share-note"><input type="checkbox"${UI._shareNote ? ' checked' : ''}><span>ひとことを添えて送る<small>「はるにれの丘で撮りました」と、遊べるページのリンク</small></span></label>` : ''; },
   saveHint() { return !window.claude && IS_TOUCH && navigator.share && navigator.canShare ? '<p class="muted save-hint">「保存する」で共有の画面が開きます。「画像を保存」を選ぶと、写真アプリに入ります。</p>' : ''; },
   autoPhoto(caption) {
     const wasHud = $('#hud').hidden; $('#hud').hidden = true;
@@ -27696,8 +27742,8 @@ const TAICHO = {
   rest: 0.0075, // 休んでいる時に、1秒で晴れる分（体調がよくない朝でも、2回ほどひと息つけば晴れる）
   time: 0.0006, // 何もしなくても、1秒で晴れる分（20分ほどで晴れる）
 };
-// たずねるのは、育てている続きの時だけ
-function taichoAsk() { return !!G && G.mode === 'normal'; }
+// たずねるのは、育てている続きの時だけ。学校モードでは、お休み（みんなで使う端末に、ひとりの体調を残さない。2026-11-17、レビュー5）
+function taichoAsk() { return !!G && G.mode === 'normal' && !schoolOn(); }
 // その週（日曜から土曜）の名札：週に1回、その週にはじめて開いた朝にたずねる
 function taichoWk() { const d = dateOf(G.date); return addDays(G.date, -d.getDay()); }
 function taichoThis(b) { return !!b && b.wk === taichoWk(); }
@@ -28712,7 +28758,7 @@ function slsvRest(mode) {
     CAM.fovHold = true; R.camera.fov = R.camera.aspect < 0.8 ? 50 : 42; R.camera.updateProjectionMatrix();
     R0.last = performance.now();
     UI.restCam(0, true); camSnap();
-    UI.restMeter(); UI.restBreathBtn();
+    UI.restMeter(); UI.restBreathBtn(); UI.restPoke(true, 6000);
     setTimeout(() => UI.veil(false), 120);
   }, 620);
   return true;
@@ -28727,16 +28773,17 @@ function slsvRestCam(dt, snap) {
   const ground = s.kind === 'ground', fx = R0.F[0] - s.x, fz = R0.F[1] - s.z, fl = Math.hypot(fx, fz) || 1, ahead = Math.min(2.4, fl * 0.4);
   const tx = s.x + fx / fl * ahead, tz = s.z + fz / fl * ahead;
   if (!CAM.focus) CAM.focus = new THREE.Vector3();
-  CAM.focus.set(tx, slsH(tx, tz) + (ground ? 0.5 : 0.8), tz); CAM.focusUntil = performance.now() + 1e9; CAM.overview = false;
+  if (!R0.piv || snap) R0.piv = new THREE.Vector3(tx, slsH(tx, tz) + (ground ? 0.5 : 0.8), tz); // 見る所。ピンチで、指の所へ寄る（ui-rest.js の UI.restZoom。2026-11-26）
+  CAM.focus.copy(R0.piv); CAM.focusUntil = performance.now() + 1e9; CAM.overview = false;
   if (!snap) {
     if (R0.lastYaw !== null) R0.off += CAM.tYaw - R0.lastYaw;
     if (R0.lastPitch !== null) R0.pOff += CAM.tPitch - R0.lastPitch;
-    if (R0.lastDist !== null && R0.lastDist > 0) R0.dMul = clamp(R0.dMul * CAM.tDist / R0.lastDist, 0.4, 3);
+    if (R0.lastDist !== null && R0.lastDist > 0) R0.dMul = clamp(R0.dMul * CAM.tDist / R0.lastDist, REST_ZOOM.mulMin, REST_ZOOM.mulMax);
   }
   const narrow = R.camera.aspect < 0.8;
   CAM.tYaw = s.h + Math.PI - (narrow ? 0.18 : 0.5) + R0.off;
   CAM.tPitch = clamp((ground ? 0.34 : 0.3) + R0.pOff, 0.08, 1.25);
-  CAM.tDist = clamp((ground ? (narrow ? 8.5 : 10) : (narrow ? 9 : 11)) * R0.dMul, 4, 60);
+  CAM.tDist = clamp((ground ? (narrow ? 8.5 : 10) : (narrow ? 9 : 11)) * R0.dMul, REST_ZOOM.min, REST_ZOOM.max);
   R0.lastYaw = CAM.tYaw; R0.lastPitch = CAM.tPitch; R0.lastDist = CAM.tDist;
 }
 // 座っている姿（丘の poseSit をそのまま。場所は SLS の座標）
@@ -28993,7 +29040,7 @@ function slsvSignHtml() {
     <p class="muted">ここの子たちは、はじめて会う人には、まだ慣れていません。ゆっくり近づいて、なでさせてくれるのを待ちましょう。ブラッシングは、何度か会いに来てから。広場のベンチや、鶏の庭の輪の椅子で、ひと休みもできます。</p>
     <p class="muted">この庭は、Second Life Sanctuary の協力で紹介しています。本当のサンクチュアリは、山梨県富士川町にあります。庭の並びや広さは、ゲームの表現です。晴れた日は、遠くに富士山が見えます。</p>
     ${UI.more('<p>2015年から東京で暮らしていた家族が、2022年1月に、富士川町でサンクチュアリを始めました。訪れた人に、動物たちのことを伝える活動もしています。地元の農家の方々が、環境にやさしく、動物を傷つけない方法で育てた野菜や果物が、動物たちのごはんになっています（団体の紹介より）。入口の外の畑は、そうした地元の畑をあらわしています。</p>', { src: [SLS_SRC.about, SLS_SRC.animals] })}
-    <div class="btn-row"><a class="btn small" href="https://secondlifesanctuary.org/ja/" target="_blank" rel="noopener noreferrer">団体のページを見る（ゲームの外がひらきます）</a><button class="btn small" data-act="close-modal">閉じる</button></div>`;
+    <div class="btn-row">${realDonateOk() ? '<a class="btn small real-donate" href="https://secondlifesanctuary.org/ja/" target="_blank" rel="noopener noreferrer">団体のページを見る（ゲームの外がひらきます）</a>' : ''}<button class="btn small" data-act="close-modal">閉じる</button></div>`;
 }
 UI.extAct = Object.assign(UI.extAct || {}, {
   'sls-go': () => { UI.closeModal(); slsvEnter(); },
@@ -29371,12 +29418,18 @@ Object.assign(UI, {
 });
 function todName(v) { return v < 0.2 ? '夜' : v < 0.27 ? '夜明け' : v < 0.42 ? '朝' : v < 0.58 ? '昼' : v < 0.7 ? '午後' : v < 0.8 ? '夕方' : '夜'; }
 
+/* 休む時のピンチ（ホイール）と、指でなぞる向き（2026-11-26、s/sukkiri。Daiさん：鶏を近くで眺めたい人もいるので、引いて全体を写すのではなく、ピンチで寄ったり離れたり。
+   手前の木は、向きを変えれば見えたり見えなかったりするので、透かさなくてよい）。
+   寄る・離れるは、指の間（ホイールはマウス）の下の所を中心に：その所は画面の同じ場所にとどまり、ほかが広がる・縮む（地図や写真と同じ）。
+   近さは min〜max m。見る所は、座った所から reach m まで。楽器と夜空は、前のまま（mulMin・mulMax は、休む時の見え方の倍率の幅） */
+const REST_ZOOM = { min: 1.4, max: 40, mulMin: 0.1, mulMax: 4.5, reach: 24 };
 /* ---------- 座って休む：ベンチで眺める、動物たちと過ごす、楽器を弾く ---------- */
 Object.assign(UI, {
   rest: null,
   initRest() {
     $('#rest-stand').addEventListener('click', () => UI.endRest());
     UI.initNagame(); // 眺める（nagame.js）
+    $('#rest-ui .rest-top').addEventListener('pointerdown', () => UI.restPoke(true)); // 札を押している間は、消えない
     $('#rest-breath').addEventListener('click', () => { if (!UI.rest) return; UI.rest.breath = !UI.rest.breath; G.settings.breath = UI.rest.breath; UI.rest.bt = 0; UI.restBreathBtn(); });
   },
   veil(on) { $('#veil').classList.toggle('on', !!on); },
@@ -29490,9 +29543,8 @@ Object.assign(UI, {
       if (mode === 'sky') { UI.restCam(0, true); const sh = UI.rest.show; setTimeout(() => { if (UI.rest && UI.rest.mode === 'sky' && !UI.rest.ending) droneStart(sh, R.camera.position.clone(), R.camera, UI.rest.look, (c) => UI.restCaption(c), () => UI.skyDone()); }, 1600); }
       UI.restCam(0, true); camSnap();
       UI.restMeter(); UI.restBreathBtn();
+      UI.restPoke(true, 6000); // 札は、少しすると静かに消える。画面に触れると戻る（2026-11-26）
       setTimeout(() => UI.veil(false), 120);
-      // その日はじめて座った時は、何もしなくていいことを、ひとこと（0.9.30）
-      if (mode !== 'sky' && mode !== 'music' && G.flags.idleSaid !== G.turn) { G.flags.idleSaid = G.turn; setTimeout(() => { if (UI.rest === R0 && !R0.ending) UI.restCaption('何もしない時間も、ここでは大切な時間です。眺めているだけで、十分です'); }, 1500); }
     }, mode === 'music' ? 280 : 620);
     return true;
   },
@@ -29511,7 +29563,7 @@ Object.assign(UI, {
       if (R0.mode === 'music') { ocaOff(); setPlaying(null); $('#music-ui').hidden = true; }
       if (R0.mode === 'sky') UI.skyEnd(R0);
       ACT.animals.forEach((e) => { e.restNear = false; e.musicNear = false; e.musicAway = false; e.timer = Math.min(e.timer, rand(0.5, 2)); });
-      $('#rest-ui').hidden = true; $('#rest-ui').classList.remove('music'); $('#rest-cap').classList.remove('on'); $('#rest-breath-ring').hidden = true;
+      $('#rest-ui').hidden = true; $('#rest-ui').classList.remove('music', 'calm'); clearTimeout(UI._restT); $('#rest-cap').classList.remove('on'); $('#rest-breath-ring').hidden = true;
       $('#hud').hidden = false;
       camRestore(); camSnap();
       CAM.fovHold = false;
@@ -29528,7 +29580,7 @@ Object.assign(UI, {
     const P = ACT.player, R0 = UI.rest; UI.rest = null; UI.blockMove = false;
     if (R0 && R0.mode === 'sky') UI.skyEnd(R0);
     ocaOff(); P.sitting = null; P.seatY = undefined; P.seatDY = 0; setPlaying(null);
-    $('#music-ui').hidden = true; $('#rest-ui').hidden = true; $('#rest-breath-ring').hidden = true; UI.veil(false);
+    $('#music-ui').hidden = true; $('#rest-ui').hidden = true; $('#rest-ui').classList.remove('calm'); clearTimeout(UI._restT); $('#rest-breath-ring').hidden = true; UI.veil(false);
     camRestore(); CAM.fovHold = false;
   },
   restFrame(dt) {
@@ -29536,18 +29588,24 @@ Object.assign(UI, {
     // 休む時間は、画面の速さに関係なく実際の時間で数える
     const now = performance.now(); dt = Math.min(0.5, Math.max(0, (now - (R0.last || now)) / 1000)); R0.last = now;
     R0.t += dt;
-    if (CAM.nagame) nagameFrame(dt); else UI.restCam(dt, false); // 眺める時は、あなたが動かした所を（nagame.js）。さえぎる物は、紙の窓で透かす（0.9.81。前は UI.occlude で隠した）
+    if (CAM.nagame) nagameFrame(dt); else UI.restCam(dt, false); // 眺める時は、あなたが動かした所を（nagame.js）。休む時は透かさない（2026-11-26。engine.js の camWinR）
     const g = GAME.restTick(R0.key, dt);
     if (g) { R0.gain += g; UI.restMeter(); }
-    if (!R0.fullSaid && GAME.restGot(R0.key) >= GAME.restMax(R0.key)) { R0.fullSaid = true; R0.capT = Math.min(R0.capT, 1.5); R0.nextLine = pick(['心が、ゆっくりほどけていきました', '肩の力が、すっと抜けていきました', '呼吸が、いつもより深くなっています']); }
     if (G.mode !== 'hakoniwa') SKY.target = dayTime();
     if (CAM.nagame) return; // 眺める時は、言葉を出さない（心の余裕は、そのまま戻る）
     R0.capT -= dt;
+    // 2026-11-26（Daiさん）：下の言葉は出さない。空の様子や、動物が歩いてくる様子は、見ればわかる。
+    // 動物たちの何かを見つけた時だけ、その子の上に「見つけた」の札が出る（ui-world.js の behFrame）。
+    // 言葉は、前と同じに選んで、その音（鳥の声・風・虫など）だけを鳴らす
     if (R0.capT <= 0) {
-      const line = R0.nextLine || (R0.mode === 'sky' ? null : R0.t < 4 ? UI.restIntro(R0.mode) : UI.restLine());
-      R0.nextLine = null;
-      if (line) { UI.restCaption(line); setTimeout(() => { if (UI.rest === R0) ambCue(UI.lineCue(line)); }, 700); }
-      R0.capT = R0.t < 4 ? 9 : rand(13, 19);
+      const line = R0.mode === 'sky' ? null : UI.restLine();
+      if (line) setTimeout(() => { if (UI.rest === R0) ambCue(UI.lineCue(line)); }, 700);
+      R0.capT = rand(13, 19);
+    }
+    // 楽器の時：音から離れていった子がいたら、そのことだけを（動物がしたことで、気づくこと。1頭に1回）
+    if (R0.mode === 'music') {
+      const P = ACT.player, aw = R0.away || (R0.away = new Set());
+      for (const e of ACT.animals) if (e.musicAway && !aw.has(e) && Math.hypot(e.x - P.x, e.z - P.z) < 16) { aw.add(e); UI.restCaption(`${e.a.name}は、少し離れたところへ行きました。音が苦手なのかもしれません`); break; }
     }
     // 楽器のパネルの上に、言葉を出す
     const bottom = $('#rest-bottom');
@@ -29578,11 +29636,12 @@ Object.assign(UI, {
     const fx = R0.F[0] - P.x, fz = R0.F[1] - P.z, fl = Math.hypot(fx, fz) || 1, ahead = music ? Math.min(0.6, fl * 0.1) : Math.min(2.4, fl * 0.4);
     const tx = P.x + fx / fl * ahead, tz = P.z + fz / fl * ahead;
     if (!CAM.focus) CAM.focus = new THREE.Vector3();
-    CAM.focus.set(tx, heightAt(tx, tz) + (ground ? 0.5 : P.sitting === 'stand' ? 1.15 : 0.8), tz); CAM.focusUntil = performance.now() + 1e9; CAM.overview = false;
+    if (!R0.piv || snap) R0.piv = new THREE.Vector3(tx, heightAt(tx, tz) + (ground ? 0.5 : P.sitting === 'stand' ? 1.15 : 0.8), tz); // 見る所。ピンチで、指の所へ寄る（UI.restZoom）
+    CAM.focus.copy(R0.piv); CAM.focusUntil = performance.now() + 1e9; CAM.overview = false;
     if (!snap) {
       if (R0.lastYaw !== null) R0.off += CAM.tYaw - R0.lastYaw;
       if (R0.lastPitch !== null) R0.pOff += CAM.tPitch - R0.lastPitch;
-      if (R0.lastDist !== null && R0.lastDist > 0) R0.dMul = clamp(R0.dMul * CAM.tDist / R0.lastDist, 0.4, 3);
+      if (R0.lastDist !== null && R0.lastDist > 0) R0.dMul = clamp(R0.dMul * CAM.tDist / R0.lastDist, music ? 0.4 : REST_ZOOM.mulMin, music ? 3 : REST_ZOOM.mulMax);
     }
     const narrow = R.camera.aspect < 0.8, t = R0.t;
     // スマホの縦長の画面では横の視野が狭いので、ほぼ真後ろ（楽器は斜め前）から、揺れも小さく
@@ -29596,7 +29655,7 @@ Object.assign(UI, {
     const side = music ? (P.sitting === 'stand' ? (narrow ? 1.9 : 2.1) : (narrow ? 1.0 : 1.3)) * (R0.sideSign || 1) : Math.PI - (narrow ? 0.18 : 0.5);
     CAM.tYaw = P.heading + side + drift + R0.off;
     CAM.tPitch = clamp((music ? 0.26 : ground ? 0.34 : 0.3) + R0.pOff, 0.08, 1.25);
-    CAM.tDist = clamp((music ? 8.2 : ground ? (narrow ? 8.5 : 10) : (narrow ? 9 : 11)) * R0.dMul, 4, 60);
+    CAM.tDist = clamp((music ? 8.2 : ground ? (narrow ? 8.5 : 10) : (narrow ? 9 : 11)) * R0.dMul, music ? 4 : REST_ZOOM.min, music ? 60 : REST_ZOOM.max);
     R0.lastYaw = CAM.tYaw; R0.lastPitch = CAM.tPitch; R0.lastDist = CAM.tDist;
     // 休みはじめも、急に切りかえない（0.9.52）。engine.js の camera が、休んでいる間はゆっくり寄る
   },
@@ -29683,7 +29742,6 @@ Object.assign(UI, {
   skyDone() {
     const R0 = UI.rest; if (!R0 || R0.mode !== 'sky') return;
     R0.showDone = true;
-    UI.restCaption('ショーが終わりました。もう少し、夜空を見ていても大丈夫です');
     R0.capT = 1e9;
   },
   skyEnd(R0) {
@@ -29694,10 +29752,46 @@ Object.assign(UI, {
     SKY.target = dayTime(); SKY.t = SKY.target; skySnapWeather();
     ACT.animals.forEach((e) => { e.skyArrived = false; if (e.state === 'sky' || e.state === 'toSky') { e.state = 'idle'; e.target = null; e.timer = rand(0.5, 2.5); } });
   },
-  restMeter() {
-    const hk = G.mode === 'hakoniwa';
-    $('#rest-meter').hidden = hk;
-    if (!hk) $('#rest-fill').style.width = G.yoyu + '%';
+  // 2026-11-26（s/sukkiri）：休む画面の「心の余裕」の棒はなくした（満ちた時のひと言だけ。行動の数字は画面に出さない）。呼ぶ所は、そのまま
+  restMeter() {},
+  // 上の札を出す（show を省くと、出ていればしまう）。少しすると、静かに消える（2026-11-26、s/sukkiri）
+  restPoke(show, ms) {
+    const el = $('#rest-ui'); if (!UI.rest || !el || el.hidden) return;
+    if (show === undefined) show = el.classList.contains('calm');
+    clearTimeout(UI._restT);
+    el.classList.toggle('calm', !show);
+    if (show) UI._restT = setTimeout(() => { if (UI.rest) $('#rest-ui').classList.add('calm'); }, ms || 4000);
+  },
+  // ピンチ・ホイールで寄る・離れる（camZoom・camZoomHand から。楽器・夜空・眺める時は、ここでは扱わない）
+  restZoom(f, hand) {
+    const R0 = UI.rest;
+    if (!R0 || R0.ending || !R0.piv || R0.mode === 'music' || R0.mode === 'sky' || CAM.nagame || CAM.cut || $('#rest-ui').hidden) return false;
+    INPUT.lastLook = performance.now();
+    const d0 = CAM.tDist, d1 = clamp(d0 * f, REST_ZOOM.min, REST_ZOOM.max), k = d1 / d0;
+    if (!(d0 > 0) || Math.abs(k - 1) < 1e-5) return true;
+    const A = UI.restAnchor(), hf = R0.sls ? slsH : heightAt, seat = R0.sls ? R0.seat : ACT.player;
+    const homo = (v) => v.clone().sub(A).multiplyScalar(k).add(A);
+    const np = homo(R0.piv);
+    const dx = np.x - seat.x, dz = np.z - seat.z, dd = Math.hypot(dx, dz);
+    if (dd > REST_ZOOM.reach) { np.x = seat.x + dx / dd * REST_ZOOM.reach; np.z = seat.z + dz / dd * REST_ZOOM.reach; }
+    np.y = Math.max(np.y, hf(np.x, np.z) + 0.25);
+    const fix = np.clone().sub(homo(R0.piv));
+    CAM.target.copy(homo(CAM.target).add(fix)); // 今の見る所も、同じだけ（あとから追いかけて、ずれないように）
+    R0.piv.copy(np); if (CAM.focus) CAM.focus.copy(np);
+    CAM.tDist = d1; if (hand) CAM.dist *= k;
+    return true;
+  },
+  // 寄る中心：指の間（ホイールはマウス）の下の地面。空を指した時は、今の近さの所
+  restAnchor() {
+    const R0 = UI.rest, at = INPUT.zoomAt, hf = R0 && R0.sls ? slsH : heightAt;
+    const ry = screenRay(at ? at.x : window.innerWidth / 2, at ? at.y : window.innerHeight / 2).ray, o = ry.origin.clone(), d = ry.direction.clone();
+    const below = (t) => o.y + d.y * t <= hf(o.x + d.x * t, o.z + d.z * t);
+    let prev = 0;
+    for (let t = 0.4; t <= 60; t += 0.4) {
+      if (below(t)) { let a = prev, b = t; for (let i = 0; i < 10; i++) { const m = (a + b) / 2; if (below(m)) b = m; else a = m; } return o.addScaledVector(d, b); }
+      prev = t;
+    }
+    return o.addScaledVector(d, Math.max(2, CAM.dist));
   },
   restBreathBtn() { const on = !!(UI.rest && UI.rest.breath); $('#rest-breath').setAttribute('aria-pressed', on ? 'true' : 'false'); $('#rest-breath').textContent = on ? '呼吸のガイドを消す' : '呼吸に合わせる'; },
   restCaption(text) {
@@ -29930,7 +30024,7 @@ Object.assign(UI, {
     $('#ng-keep').addEventListener('click', (e) => { e.stopPropagation(); UI.nagameKeep(); });
     $('#ng-views').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { e.stopPropagation(); UI.nagameGo(+b.dataset.i); } });
     $('#hud-menu').addEventListener('click', (e) => { if (e.target.closest('[data-nagame]')) { e.stopPropagation(); UI.hudMenu(false); UI.nagameStart(); } });
-    window.addEventListener('pointermove', (e) => { if (CAM.nagame && e.pointerType === 'mouse') UI.nagamePoke(true); }, { passive: true });
+    window.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; if (CAM.nagame) UI.nagamePoke(true); else if (UI.rest) UI.restPoke(true); }, { passive: true }); // 休む時も、マウスを動かすと札が出る（2026-11-26）
   },
   // 右上の「画面の表示」の「眺める（全画面表示）」から：その場に座ってから眺める。もどる時は、立ち上がる。
   // 前の「景色だけ」（全画面で何も出さない）と、ひとつに（2026-11-01、Daiさん：どちらも全画面で眺めるだけで、違いがわかりにくい。カメラは自分で動かせるように）。
@@ -29975,6 +30069,7 @@ Object.assign(UI, {
       R0.lastYaw = R0.lastPitch = R0.lastDist = null; // 眺めていた間の向きは、休む時の見え方に足さない
       UI.restCam(0, false); camCutIfBig();
       R0.capT = Math.max(R0.capT, 4); // もどってすぐには、言葉を出さない
+      UI.restPoke(true);
     }
     return true;
   },

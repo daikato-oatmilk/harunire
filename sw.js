@@ -3,7 +3,7 @@
 // ・ゲームのページ（index.html）と本当のお知らせ（news.json）は、いつも新しい版を先に読む。
 //   読めない時と、WAIT をすぎても届かない時だけ、しまっておいた写しを出す（届いたら、次のために写しを新しくする）
 // ・three.js・字体・アイコンは、しまっておいた写しを先に使う
-const VER = '0.9.97';
+const VER = '0.9.98';
 const CACHE = 'harunire-' + VER;
 const PAGE = new URL('./', self.location).href;
 const CORE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
@@ -13,6 +13,8 @@ const FONT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
 async function keepOne(c, url) {
   try { const r = await fetch(url, { cache: 'reload', mode: 'cors' }); if (r.ok) { await c.put(url, r); return; } } catch (e) { /* 次の手で */ }
+  // three.js は、ページが中身を確かめて読む（script の integrity。2026-11-17、レビュー5）。確かめられない写し（opaque）は、しまわない
+  if (url === THREE_URL) return;
   try { const r = await fetch(url, { cache: 'reload', mode: 'no-cors' }); if (r.ok || r.type === 'opaque') await c.put(url, r); } catch (e) { /* 開いた時に、しまう */ }
 }
 self.addEventListener('install', (e) => {
