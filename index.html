@@ -3509,7 +3509,7 @@ const QUESTS = []; // 今日のクエストの入れ物（2026-10-23。中身は
 /* 版の数字と、更新の記録（0.9.58 から data.js から分けた）。
    同時に動くセッションがあっても、ここを書きかえるのは「取りまとめ」のセッションだけ（docs/recipes/parallel.md） */
 const APP = {
-  version: '0.9.98', label: 'ベータテスト版', date: '2026年11月',
+  version: '0.9.99', label: 'ベータテスト版', date: '2026年11月',
   // ご意見の送り先（claude.ai の外で遊ぶ時も出るように、ゲームの中に持つ）
   // ご意見の送り先（0.9.26 から、メールではなく Google フォーム）
   contact: { form: 'https://docs.google.com/forms/d/e/1FAIpQLSdgJqfHECsHmITqt_SmSiokd6mo9tORm7hHo5p-myaBgJmTpQ/viewform', formName: 'はるにれの丘 ご意見・感想フォーム', dm: 'SNSでつながっている方は、DMでのご意見や感想も歓迎です' },
@@ -3517,6 +3517,7 @@ const APP = {
   try: ['毎日少しだけ開いてみる（日付が変わると、今日できることが4つに戻ります。日曜だけでも遊べます）', '「はじめから」で、はじまりの話から始めてみる（見つけた鶏に名前をつけ、庭へ移るまで、会いに行く）', '「はじめから」で、「若葉の牧場」まで育ててみる', '受け入れの相談で、動物を迎えてみる（受け入れの準備も）', '「行動」の「酪農家の森田さんと話す」で、牛と酪農の手帳を集める', '「運営のお金」で、収入・見通し・整備を見てみる', '下のメニューの「ひと息」から、ベンチ・楽器・夜空のドローンショー', '写真を撮って、アルバムを見る', 'スマホを横にして遊んでみる（左の親指でなぞって歩き、右の親指で見回す）', '週に一度の朝の「今朝のあなたは？」に答えて、休むと、まわりがどう見えてくるかを見る', '「箱庭モード」で、いちばん育った姿を歩く', 'はじめから育てている途中で箱庭モードへ行き、はじめの画面から、育てていた続きに戻ってみる', '右上の四角いボタンで、景色だけを全画面で見る', 'しばらく歩いて、天気や夕暮れが移ろうのを見る', '季節の小さな出来事を探す（春のツバメの巣、秋の赤とんぼ、冬の朝の霜柱など）', '働く人たちに話しかけて、続きのある話を聞く（人によって、間があきます。アルバイトさんは週末に。日記の「人の話」で読み直せます）', '動物のそばでしばらく眺めて、しぐさと気持ちを見つける（動物のカードの「見つけたしぐさ」に、喜怒哀楽ごとに残ります）', '「動物」の画面の「この丘の、これから」で、先の景色の目安を見る', '好きな物を置いたり、季節の備えをしたりして、「動物たちの暮らし」がどう変わるかを見る', '縁側の猫小屋のあたりで、地域猫たちと過ごす（ゆっくりまばたきを返してくれるかも）', 'ちくわとがんもの庭で、横を向いてしゃがみ、じっと待ってみる', '写真を撮った日の日記で、表紙の写真を選び直す', '動物をタップしてなでる。カードからは「ブラッシング」も。性格によって反応が変わります', 'Second Life Sanctuary へ出かけて、ロッティさんと話してみる（門の外のバス停から）', 'スマホで、画面の下のほうをなぞって歩く。左下の「視点」で近く・ふつう・遠く', '今日できることを使いきっても、急がずに、しばらく眺めたり、楽器を弾いたりしてみる', '働く人たちに何度か話しかけて、話し方や話題の違いを見る', '写真を大きく見て「保存する」', '柵の中で、しばらく何もしないで待ってみる', '仲間から離れて、ひとりで過ごしている動物を見つけて、そっと見守る', '昼のあいだ、牛やヤギが敷地のどこまで歩いていくか、しばらく眺める', '「箱庭モード」で、アヒルのなぎと牛のつきが一緒に歩いているところを探す', '夏の晴れた日に、池に入って涼んでいる子を探す', '池のそばのテーブルやベンチに座って、しばらく眺める', '池のふちのカエルに、そっと近づいてみる', '晴れた夜に、空を見上げて星を探す', '「設定」の「続きをファイルに」で続きを保存し、ほかの端末やブラウザで読み込んでみる', '朝、鶏小屋の前の卵を探して、割って鶏たちに返す', '牛のそばで、耳の黄色い耳標を探す（カードには耳の番号）'],
   known: ['古いスマホでは動きが重いことがあります。設定の「かるい表示」を試してください', '音は、画面に一度ふれてから鳴ります。iPhoneは消音モードだと鳴りません', 'アルバムの写真は、その端末にだけ残ります', 'お金や工事の金額は、ゲームのための目安です', '季節・行事・育った姿を変えるボタンは、テスト用です'],
   log: [
+    ['0.9.99', '2026年11月30日', '続きを、いっそう消えにくくしました。前の日の控えを1つ取っておきます。端末の日付が先へ進んでしまった時も、丘の暦を今日に合わせ直します。設定のスイッチは、字を押しても切りかわります。丘が、少し軽くなりました（はじめの画面、パネルを開いている間、歩いている時）。影の作り方を見直して、立って眺めている時の、影のこまかな揺れも静かになっています。'],
     ['0.9.98', '2026年11月27日', '座って休む画面を、すっきりとしました。ボタンは小さくなり、少しすると消えて、画面に触れると戻ります。下の言葉はなくし、動物たちの何かを見つけた時だけ、その子の上に札が出ます。手前の物は透かさず、指でなぞると向きが、2本の指でつまむと近さが変わるので、鶏のそばまで寄って眺められます。そばに動物がいない時は、しゃがまなくなりました（小さな子が寄ってきて、構ってほしそうな時にしゃがみます）。人見知りの子は、そばでじっと待つと、少しずつ近づいてきます。アヒルのたらいと水遊び場の縁を低くし、アヒルがぴょんと入って浮かぶようになりました。ゲームの中の寄付や里親に「丘の物語の中のことです。本当のお金は動きません」のひとことを添えました。学校モードでは、団体のページへの案内・ご意見のフォーム・写真に添えるリンク・日曜の体調の質問をお休みに。three.js は、中身を確かめてから読むようにしました。'],
     ['0.9.97', '2026年11月14日', '楽器にハンドパンとオカリナが加わりました。「♪ 曲にあわせて」を選ぶと、どこを押しても曲の次の音が鳴ります（赤とんぼ、メリーさんのひつじなど5曲。押す間と強さは、あなたしだい）。ウクレレとギターの音程のずれを直し、どの楽器も本物の仕組みに近い響きに。あなたの見た目は、設定の「あなた」から「もっと細かく選ぶ」で、体つき・背の高さ・ひげ・服の形・くつ・手もと・アクセサリー・色を細かく選べます（今の見た目は、そのままです）。年を重ねた子とのお別れは、朝のひと言から始まり、聞くかどうかを選べます。学校モードでは、お別れはお休みに（先生が設定で出せます）。カードやいきものの事実と言い方を、たくさん直しました。まわりの森が、東京の雑木林らしいクヌギの森になり、入口の大きな木に「ハルニレ　この丘の名前の木」の札が立ちました。夜は、お話や案内、パネルの字が読みやすくなり、パネルを開いたままでも設定へ行けます'],
     ['0.9.96', '2026年11月11日', '画面を見やすくしました。動物をタップすると、その子の小さな名札が出ます。名札を押すとカードが開き、「なでる」でそばへ行きます（近づくたびに出ていた「〜のカードを見る」の札は、なくしました）。夕方と夜は、札もパネルも、空に合わせた落ち着いた色になります。下のメニューは5つになりました（「日記」と「観察」は「ノート」に、「飾る」は「行動」の中に、「設定」は右上のボタンの中に）。パネルの説明は、はじめはたたんであり、題の横の「説明を見る」で出せます。スマホを縦に持った時は、パネルの下の「とじる」を押すか、パネルを下へ引くと閉じます。左上の札は、押すと開き、もう一度押すと閉じます（数字は、言葉にしました）。パネルの題のまわりに、天気の手ざわりが出ます（雨の線、くもりの雲、雪の粒）。'],
@@ -3978,8 +3979,6 @@ Object.assign(CARDS, {
     src: [['The Open Sanctuary Project：ヤギに有毒なもの', OS + 'things-that-are-toxic-to-goats/']] },
   avocado: { title: 'アボカドの木は置かない', body: 'アボカドの葉や木の皮は、ヤギや羊には毒になります。', more: '葉や樹皮などに含まれる成分が、ヤギや羊に強い毒性を持つ。',
     src: [['The Open Sanctuary Project：ヤギに有毒なもの', OS + 'things-that-are-toxic-to-goats/']] },
-  bracken: { title: 'ワラビは見回りで抜く', body: 'ワラビをたくさん食べると、牛や馬の体に悪いことがあります。見回りの時に、抜いておきます。', more: '長期間たくさん食べると、牛や馬などに有害とされる。森のエリアは柵で分け、見回りで引き抜く。',
-    src: [['eXtension：ヤギに有毒な植物', 'https://goats.extension.org/which-plants-are-poisonous-to-goats/']] },
   pumpkin: { title: 'かぼちゃは塗らずにおやつへ', body: 'ハロウィンのあとのかぼちゃは、動物たちのおやつになります。色を塗っていない、カビのないものだけです。', more: 'ハロウィン後のかぼちゃを約500個、豚や牛、ヤギ、ロバ、羊、鶏に届けているサンクチュアリがある。寄付するかぼちゃはカビがなく、塗料を使っていないものに限る。塗ったかぼちゃは飾り専用。',
     src: [['Yahoo News：Pigpen Abbotsford', 'https://ca.news.yahoo.com/patch-pigpen-abbotsford-farm-turns-130050262.html'], ['FOX Weather', 'https://www.foxweather.com/lifestyle/how-your-leftover-pumpkins-can-help-farm-animals']] },
   grain: { title: '穀物のあげすぎに注意', body: 'オーツのしぼりかすのような穀物のごはんも、あげすぎると牛やヤギの体に悪いことがあります。量は獣医さんと相談して、少しずつ。', more: 'オーツの搾りかすのような穀物由来の飼料も、あげすぎると反芻動物には危険。小麦や大麦に加えオーツも、穀物の過剰摂取の原因になり得る。量は獣医と相談して少しずつ。',
@@ -4032,11 +4031,7 @@ Object.assign(CARDS, {
     src: [['Farm Sanctuary：Watkins Glen', 'https://www.farmsanctuary.org/the-sanctuaries/watkins-glen-ny/']] },
   paint: { title: '柵のペンキは動物に安全なものを', body: 'ヤギは、塗ったところをかじることがあります。柵や小屋のペンキは、動物に安全なものを選びます。', more: 'ヤギは塗面をかじることがある。柵や小屋のペンキは、動物に安全なものだけを選ぶ。',
     src: [['The Open Sanctuary Project：ヤギに有毒なもの', OS + 'things-that-are-toxic-to-goats/']] },
-  xmasTree: { title: '飾りのない木はヤギのおやつに', body: '飾りのない木やリースを集めて、ヤギのおやつにする取り組みがあります。木の種類が安全かどうかは、確かめてから。', more: '飾りのない常緑樹やリースを動物のために集める取り組みがあり、ヤギに喜ばれている。樹種による安全性の確認は必要。',
-    src: [['FOX Weather', 'https://www.foxweather.com/lifestyle/how-your-leftover-pumpkins-can-help-farm-animals']] },
-  prizes: { title: '生き物を景品にしない', body: '金魚すくいのように、生き物を景品にする屋台は出しません。お祭りの食べものは、すべて植物から作ったものです。', more: '金魚すくいなど、生き物を景品や遊びに使う屋台は出さない。祭りやイベントの屋台と食事は、すべてプラントベース。', src: [] },
   quarantine: { title: '新しい仲間は検疫から', body: '新しく来た子は、まず別の小屋で様子を見ます。ほかの子に病気をうつさないためです。', more: '「若葉の牧場」からは、新しく来た動物はまず検疫用の小屋で様子を見る。ほかの動物に病気をうつさないため。このゲームでは1週間にしているが、現実のサンクチュアリの手引きには、症状の出ない感染もあるので最低30日を勧めるものがある。', src: [['The Open Sanctuary Project「Establishing A Safe And Effective Quarantine Policy」', 'https://opensanctuary.org/establishing-a-safe-and-effective-quarantine-policy/']] },
-  noBreed: { title: '繁殖はさせない', body: 'サンクチュアリは、守るための場所です。赤ちゃんを産ませて、数を増やすことはしません。', more: 'サンクチュアリは保護の場。動物が増えるのは受け入れによってだけ。', src: [] },
   suburb: { title: '郊外のサンクチュアリ', body: 'ここは、東京の郊外のサンクチュアリです。土地はせまく、見学の人は多め。となりに暮らす人たちとの関係も、大切です。', more: '東京の郊外は土地が狭く、見学の人が多い。受け入れの相談は、鶏やウサギなど小さな動物が多い。限られた土地での工夫と、隣に暮らす人たちとの関係が大切になる。', src: [] },
   music: { title: '動物のそばで楽器を弾くなら', body: 'やさしい音でも、好き嫌いは分かれます。苦手な子が離れていったら、場所をかえます。', more: 'やさしい音でも、好き嫌いは分かれる。苦手な子が離れていったら、場所を変える。大きな音の出る演出は、動物のいないエリアでだけ。', src: [] },
   money: { title: '続いていく支えが、毎日を支える', body: '動物の世話には、毎月お金がかかります。だから、毎月の小さな支えが、毎日の暮らしを支えています。', more: '動物の世話も、スタッフのお給料も、毎月かかり続ける。だからサンクチュアリの暮らしは、一度きりの大きな寄付より、毎月の小さな継続寄付や里親、企業の協賛に支えられている。新しい子を迎える時は、その子の一生分の毎月の費用も一緒に考える。', src: [] },
@@ -6819,6 +6814,7 @@ function initRenderer(canvas) {
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
   R.scene.add(sun); R.scene.add(sun.target);
   R.sun = sun;
+  shflatInstall(sun); // 影の地図を、地面に合わせて張る（下の SHFLAT）
   // 夜に座る時の、足もとのランタン（ふだんは消えている。数を変えないので、素材を作り直さない）
   R.lamp = new THREE.PointLight(0xFFD49A, 0, 16, 1.4); R.lamp.position.set(0, -50, 0); R.scene.add(R.lamp);
   R.world = new THREE.Group(); R.scene.add(R.world);
@@ -7869,9 +7865,181 @@ function renderMain() {
   if (!inside) pwinOn(); // 紙の窓（0.9.81）：この画面を描く間だけ
   try { renderMain0(); } finally { PWIN.u.pwinK.value.x = 0; }
 }
+/* ---------------- 影の地図の描き直し（2026-11-29、レビュー H4・段階1「軽くする」。2026-11-30 に、遊んでいる間の間引きをやめた） ---------------- */
+// 影の地図は、丘じゅうの影を落とす物を描き直すので、画面そのものより重い（段階5で、描く回数の 7 割）。
+// 間引くのは、はじめの画面の後ろ（箱庭を遠く上から。動物は数画素）だけ：SHADOW.BACK コマに1回。遊んでいる間は、毎コマ描き直す（0.9.98 までと同じ）。
+// 【試して、だめだったこと】遊んでいる間も「歩いている時は 2 コマに1回、止まっている時は 3 コマに1回」にしたら（2026-11-29）、
+//   歩く自分の影が、1コマおきに体から 6cm（画面で 10 画素ほど）遅れ、足もとと体の上でちかちかした
+//   （2026-11-30、Daiさん：「影がすごいチラチラ…何も操作しないと収まるのですが、歩き始めるとまた」）。
+//   「影を落とす物が、画面の上で1画素より大きく動いたコマだけ描き直す」も試した：正しいが、近くで生きている物（自分・動物・人）は、
+//   立っているだけでも毎コマそれより動くので、段階1〜5のどこでも、ほぼ毎コマ描き直しになった（休めたのは 180 コマのうち 0 コマ）。
+//   つまり、地図をまるごと休む方法では、遊んでいる間は軽くならない。そこで、動かない物の影と動く物の影を分けた（すぐ下の SHSPLIT。docs/code-review-2026-11.md 0-6）。
+// 写真を撮る時・場所が変わった時・丘を作り直した時・影を入れ直した時は、次の1回で必ず（shadowFresh）。
+// 紙芝居など、ほかの所が R.renderer で描く時は、いつもどおり毎回（autoUpdate は、ここで描く間だけ切る）
+const SHADOW = { n: 99, scene: null, fresh: true, updates: 0, frames: 0, on: true, BACK: 6 };
+function shadowFresh() { SHADOW.fresh = true; SHSPLIT.dirty = true; }
+function shadowEvery() { return G && G._backdrop && !STARTED ? SHADOW.BACK : 1; }
+function shadowDue(SC) {
+  SHADOW.frames++; SHADOW.n++;
+  if (!SHADOW.on || SHADOW.fresh || SC !== SHADOW.scene || SHADOW.n >= shadowEvery()) { SHADOW.n = 0; SHADOW.fresh = false; SHADOW.scene = SC; SHADOW.updates++; return true; }
+  return false;
+}
 function renderMain0() {
-  const r = R.renderer, dof = DOF.on && DOF.amount > 0.02 && DOF.ok, paper = paperOn();
   const SC = typeof OCHA !== 'undefined' && OCHA.on && OCHA.S ? OCHA.S : typeof SLSV !== 'undefined' && SLSV.on && SLSV.S ? SLSV.S : R.scene; // ウェルカムセンターの中・SLS は、別の場所（0.9.49、0.9.88）
+  if (!SHSPLIT.inst) shsplitInstall();
+  const sm = R.renderer.shadowMap, due = shadowDue(SC);
+  sm.autoUpdate = due; if (!due) sm.needsUpdate = false;
+  try { renderMain1(SC); } finally { sm.autoUpdate = true; }
+}
+/* ---------------- 影の地図を、地面に合わせて張る（2026-11-30） ----------------
+   2026-11-30、Daiさん（試す場 kage）：「人影や動物、木などの影の揺らぎが、もう少しゆっくりと静かに揺らいでもいい気がします」
+   揺らぎのもと（測って確かめた）：太陽は、いつもゆっくり動いている。three.js のふつうの影の地図は、太陽のほうを向いた四角に張るので、
+     太陽が動くと、地図のます（スマホで 12.5cm）が、地面の上をすべっていく。物が止まっていても、影のふちが、ますの刻みで、たえず形を変える。
+     カメラも物も止めて、太陽だけ 0.8 秒ぶん動かすと、自分の足もとの影・肩に落ちる影・木の幹・ベンチの影が、何度も変わった。
+   直し：地図を、地面に合わせて張る。地図の上の場所＝「その点を、太陽の向きにそって地面まで下ろした所」、奥行き＝高さ。
+     こうすると、ますは地面に固定され、太陽が動いても、すべらない。影が動くのは、本当に動く分だけ（高さ × 太陽の傾きの変わり）。
+     人の背たけで 1 秒に 0.1mm ほど、10m の木の先で 1 秒に 数 mm。つまり、ゆっくり、静かに。
+   地図の広さは前と同じ（まんなかから ±A m の四角。丘は ±58m）。高さは Y0〜Y1 m の間（丘の物は −1〜12m）。それより高い物は、影を落とさない。
+   影の判定の幅（bias）は、前は光の向きに 18.6cm。今は高さで DROP m（前と同じくらいになるように）。
+   R.sun を使う場面（丘・SLS）に効く。ウェルカムセンター・紙芝居などは、別の光なので、前のまま。切る時は SHFLAT.on = false（今までどおりの張り方に戻る） */
+const SHFLAT = { on: true, A: 64, Y0: -4, Y1: 30, DROP: 0.16, bias0: -0.0006, was: false };
+function shflatInstall(sun) {
+  const sh = sun.shadow, std = sh.updateMatrices; SHFLAT.bias0 = sh.bias;
+  sh.updateMatrices = function (light) {
+    const P = SHFLAT, cam = this.camera, e = light.matrixWorld.elements, t = light.target.matrixWorld.elements, ly = e[13] - t[13];
+    if (!P.on || !(ly > 1)) { // 今までどおり（太陽のほうを向いた地図）
+      if (P.was) { P.was = false; this.bias = P.bias0; cam.updateProjectionMatrix(); }
+      return std.call(this, light);
+    }
+    P.was = true;
+    const dx = (e[12] - t[12]) / ly, dz = (e[14] - t[14]) / ly, a = 1 / P.A, c = 2 / (P.Y1 - P.Y0), y0 = P.Y0 + t[13];
+    cam.position.set(0, 0, 0); cam.quaternion.set(0, 0, 0, 1); cam.matrixWorld.identity(); cam.matrixWorldInverse.identity();
+    // 横 ＝ (X − まんなか) − 高さ × dx、縦 ＝ −((Z − まんなか) − 高さ × dz)、奥行き ＝ 高いほど手前（太陽に近い）
+    cam.projectionMatrix.set(
+      a, -a * dx, 0, -a * (t[12] - t[13] * dx),
+      0, a * dz, -a, a * (t[14] - t[13] * dz),
+      0, -c, 0, 1 + c * y0,
+      0, 0, 0, 1);
+    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    this._frustum.setFromProjectionMatrix(cam.projectionMatrix);
+    this.matrix.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1); this.matrix.multiply(cam.projectionMatrix);
+    this.bias = -P.DROP / (P.Y1 - P.Y0);
+  };
+}
+/* ---------------- 影を分ける（2026-11-30、レビュー H4・段階1b「軽くする②」） ----------------
+   影の地図を「休む」と、動く物の影が遅れて、ちらつく（上の【試して、だめだったこと】）。そこで、休むのではなく、2つに分けて作る。
+     1 動かない物（木・柵・建物…）の影　→ 取っておく（rtS）。太陽が少し動いた時、動かないはずの物が動いた時、物が増えた・減った時だけ、作り直す
+     2 生きている物（自分・人・動物）と、今動いている物の影　→ 毎コマ、1 を写してから描き足す。これが、その場の影の地図になる
+   【前にあった段】大きい子（牛・馬・ロバ・豚）の影だけ、3 コマに1回（0.05 秒）にする段を、いったん入れた
+     （2026-11-30、Daiさん：「大きい動物の影はゆらりとしていい雰囲気でした」）。影の揺らぎを静かにしたあと（上の SHFLAT）、
+     Daiさん：「これくらいでちょうどいいです。これなら大きな動物も同じ扱いでいいです」。同じ日に外して、どの子も毎コマに統一した。
+   動く物の名前は、ここに並べない：ACT.layer（生きている物の群れ）の外にいる物は、どれも「動かない物」として見はり、
+     置き場所（matrixWorld）が EPS より動いたら、その物を LIVE_MS のあいだ「今動いている物」（2）に移す（柵の戸、列車、池のカモなど）。あとから動く物を足しても、ここは直さなくてよい。
+   仕組み：three.js の影の描き直し（renderer.shadowMap.render）を包む。three.js は、画面に描く物の一覧を作ったあとで影を描くので、
+     影を描く間だけ、物を隠したり castShadow を切ったりしても、画面には響かない（終わったら、必ず戻す）。
+     「写す」は、画面いっぱいの板（quad）を、いちばん先に描く。色（奥行きを4つの数に詰めた物）と、奥行きそのもの（gl_FragDepth）の両方を写すので、あとから描く物と前後が正しくくらべられる。
+   使えない時（gl_FragDepth のない端末、失敗した時）は、今までどおり、毎コマぜんぶ描く（SHSPLIT.ok = false）。丘（R.scene）と太陽（R.sun）の時だけ働き、ウェルカムセンター・SLS・紙芝居は、前のまま。
+   確かめ方：tools/tkaru.js の「影を分ける」（分けて作った地図が、分けない時と1ますもちがわない）。数を変えたら、必ずそこを通す */
+const SHSPLIT = { on: true, ok: null, inst: false, SUN: 0.03, SUN_FLAT: 0.06, EPS: 0.0005, AGE_MS: 500, CENSUS: 6, LIVE_MS: 2000, clock: null,
+  rtS: null, quad: null, matS: null, list: [], live: [], census: '', dirty: true, sun: new THREE.Vector3(), tS: -1e9, n: 0, hot: null,
+  why: '', by: {}, stat: { frames: 0, statics: 0, fails: 0 }, off: [], hid: [] };
+function shsplitInstall() {
+  SHSPLIT.inst = true;
+  const sm = R.renderer.shadowMap, orig = sm.render;
+  sm.render = function (lights, scene, camera) {
+    if (!shsplitWanted(sm, lights, scene)) return orig.call(sm, lights, scene, camera);
+    try { shsplitRender(sm, orig, lights, scene, camera); }
+    catch (e) { // 一度でも失敗したら、今までどおりに（毎コマぜんぶ描く）
+      SHSPLIT.ok = false; SHSPLIT.stat.fails++; if (typeof logErr === 'function') logErr(e, 'shsplit');
+      sm.needsUpdate = true; orig.call(sm, lights, scene, camera);
+    }
+  };
+}
+function shsplitWanted(sm, lights, scene) {
+  const S = SHSPLIT;
+  if (!S.on || S.ok === false || scene !== R.scene || lights.length !== 1 || lights[0] !== R.sun || !R.sun.shadow.map) return false;
+  if (!sm.enabled || (sm.autoUpdate === false && sm.needsUpdate === false) || typeof ACT === 'undefined' || !ACT.layer) return false;
+  // 奥行きを写すには、細かい小数（highp）と、奥行きを書きこむ機能が要る。ない端末では、今までどおり
+  if (S.ok === null) { const r = R.renderer; S.ok = sm.type !== THREE.VSMShadowMap && r.capabilities.precision === 'highp' && !!(r.capabilities.isWebGL2 || r.extensions.has('EXT_frag_depth')); if (S.ok) shsplitSetup(); }
+  return S.ok;
+}
+function shsplitSetup() {
+  const S = SHSPLIT, sh = (u) => new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, extensions: { fragDepth: true }, depthFunc: THREE.AlwaysDepth, blending: THREE.NoBlending, side: THREE.DoubleSide,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: '#include <packing>\nuniform sampler2D t; varying vec2 vUv; void main(){ vec4 c = texture2D(t, vUv); gl_FragColor = c; gl_FragDepthEXT = unpackRGBAToDepth(c); }' });
+  S.matS = sh();
+  const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+  q.name = 'shsplit'; q.castShadow = true; q.frustumCulled = false; q.visible = false; q.matrixAutoUpdate = false; q.raycast = () => {}; S.quad = q;
+}
+function shsplitNow() { return SHSPLIT.clock ? SHSPLIT.clock() : performance.now(); }
+// 動かない物の群れ：丘の場面の子のうち、世界（R.world）と板のほか／世界の子のうち、生きている物の群れ（ACT.layer）のほか
+function shsplitGroups() { const out = []; for (const c of R.scene.children) if (c !== R.world && c !== SHSPLIT.quad) out.push(c); for (const c of R.world.children) if (c !== ACT.layer) out.push(c); return out; }
+function shsplitVer(o) { const g = o.geometry, p = g && g.attributes && g.attributes.position; return (p ? p.version : 0) + (o.isInstancedMesh && o.instanceMatrix ? o.instanceMatrix.version * 4096 + o.count : 0); }
+// 動かない物を、ひととおり見る。keep：控えを取り、一覧（list・live）を作る／そうでない時：数だけ（増えた・減った・見え隠れを知る）
+function shsplitWalk(o, keep, now, acc) {
+  if (!o.visible) return;
+  if (o.castShadow && (o.isMesh || o.isLine || o.isPoints)) {
+    acc.n++; acc.sum = (acc.sum + o.id) % 1000003;
+    if (keep) { if (!o._shw) o._shw = new Float64Array(12); shsplitCopy(o, o._shw); o._shv = shsplitVer(o); (o._shLive > now ? SHSPLIT.live : SHSPLIT.list).push(o); }
+  }
+  const ch = o.children; for (let i = 0, n = ch.length; i < n; i++) shsplitWalk(ch[i], keep, now, acc);
+}
+function shsplitCensus(keep, now) { const acc = { n: 0, sum: 0 }; if (keep) { SHSPLIT.list.length = 0; SHSPLIT.live.length = 0; } for (const g of shsplitGroups()) shsplitWalk(g, keep, now, acc); return acc.n + ':' + acc.sum; }
+function shsplitCopy(o, s) { const e = o.matrixWorld.elements; s[0] = e[0]; s[1] = e[1]; s[2] = e[2]; s[3] = e[4]; s[4] = e[5]; s[5] = e[6]; s[6] = e[8]; s[7] = e[9]; s[8] = e[10]; s[9] = e[12]; s[10] = e[13]; s[11] = e[14]; }
+// 物 o が、控え s から、どれだけ動いたか（m。大きめに見積もる：位置のずれ ＋ 向き・大きさの変わり × 物の大きさ）
+function shsplitMoved(o, s) {
+  const e = o.matrixWorld.elements, dt = Math.abs(e[12] - s[9]) + Math.abs(e[13] - s[10]) + Math.abs(e[14] - s[11]);
+  const db = Math.max(Math.abs(e[0] - s[0]), Math.abs(e[1] - s[1]), Math.abs(e[2] - s[2]), Math.abs(e[4] - s[3]), Math.abs(e[5] - s[4]), Math.abs(e[6] - s[5]), Math.abs(e[8] - s[6]), Math.abs(e[9] - s[7]), Math.abs(e[10] - s[8]));
+  if (!db) return dt;
+  const bs = o.geometry && o.geometry.boundingSphere;
+  return dt + 3 * db * (bs ? bs.radius + bs.center.length() : 1);
+}
+// 取っておいた「動かない物の影」を、作り直すわけがあるか（なければ ''）
+function shsplitWatch(now) {
+  const S = SHSPLIT;
+  if (S.dirty) return 'fresh';
+  if (now - S.tS > S.AGE_MS || now < S.tS) return 'age'; // 気づけない変わり（素材・castShadow の入れかえなど）のために、0.5 秒に1回は必ず
+  const sunStep = SHFLAT.on ? S.SUN_FLAT : S.SUN; if (S.sun.distanceToSquared(R.sun.position) > sunStep * sunStep) return 'sun';
+  let why = '';
+  for (let i = 0, L = S.list, n = L.length; i < n; i++) { const o = L[i]; if (shsplitMoved(o, o._shw) > S.EPS || shsplitVer(o) !== o._shv) { o._shLive = now + S.LIVE_MS; S.hot = o; why = 'moved'; } } // 動いた：しばらく「今動いている物」に
+  for (let i = 0, L = S.live, n = L.length; i < n; i++) { const o = L[i]; if (shsplitMoved(o, o._shw) > 1e-5 || shsplitVer(o) !== o._shv) { o._shLive = now + S.LIVE_MS; shsplitCopy(o, o._shw); o._shv = shsplitVer(o); } else if (now > o._shLive && !why) why = 'calm'; } // 止まって久しい：動かない物に戻す
+  if (!why && ++S.n % S.CENSUS === 0 && shsplitCensus(false, now) !== S.census) why = 'count';
+  return why;
+}
+function shsplitCast(list, on) { const off = SHSPLIT.off; if (on) { for (let i = 0; i < off.length; i++) off[i].castShadow = true; off.length = 0; return; } for (let i = 0, n = list.length; i < n; i++) { const o = list[i]; if (o.castShadow) { o.castShadow = false; off.push(o); } } }
+function shsplitHide(list, on) { const hid = SHSPLIT.hid; if (on) { for (let i = 0; i < hid.length; i++) hid[i].visible = true; hid.length = 0; return; } for (let i = 0, n = list.length; i < n; i++) { const o = list[i]; if (o.visible) { o.visible = false; hid.push(o); } } }
+function shsplitRender(sm, orig, lights, scene, camera) {
+  const S = SHSPLIT, sun = R.sun, fin = sun.shadow.map, now = shsplitNow(), layer = ACT.layer, q = S.quad, me = sun.matrixWorld.elements, sx = me[12], sy = me[13], sz = me[14];
+  const pass = () => { sm.needsUpdate = true; orig.call(sm, lights, scene, camera); };
+  S.stat.frames++;
+  if (!S.rtS || S.rtS.width !== fin.width || S.rtS.height !== fin.height) {
+    if (S.rtS) S.rtS.dispose();
+    const mk = () => new THREE.WebGLRenderTarget(fin.width, fin.height, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat });
+    S.rtS = mk(); S.matS.uniforms.t.value = S.rtS.texture; S.dirty = true;
+  }
+  if (q.parent !== scene) scene.add(q);
+  if (scene.children[0] !== q) { scene.children.splice(scene.children.indexOf(q), 1); scene.children.unshift(q); } // 板は、いちばん先に描く
+  try {
+    // 1 動かない物
+    const why = shsplitWatch(now);
+    if (why) {
+      S.census = shsplitCensus(true, now);
+      sun.shadow.map = S.rtS; q.visible = false; shsplitHide([layer], false); shsplitCast(S.live, false);
+      pass();
+      shsplitHide(null, true); shsplitCast(null, true);
+      S.sun.copy(sun.position); S.tS = now; S.dirty = false; S.why = why; S.by[why] = (S.by[why] || 0) + 1; S.stat.statics++;
+    }
+    // このあとは、動かない物の影を作った時の太陽の向きで（少しのあいだ、止めておく。そうしないと、取っておいた影のふちが、ずれる）
+    me[12] = S.sun.x; me[13] = S.sun.y; me[14] = S.sun.z;
+    // 2 毎コマ：生きている物（ACT.layer の中）と、今動いている物
+    sun.shadow.map = fin; q.customDepthMaterial = S.matS; q.visible = true; shsplitCast(S.list, false);
+    pass();
+  } finally {
+    shsplitHide(null, true); shsplitCast(null, true); q.visible = false; sun.shadow.map = fin; me[12] = sx; me[13] = sy; me[14] = sz;
+  }
+}
+function renderMain1(SC) {
+  const r = R.renderer, dof = DOF.on && DOF.amount > 0.02 && DOF.ok, paper = paperOn();
   if (!dof && !paper) { r.render(SC, R.camera); if (SC === R.scene) droneOverlay(null); return; }
   try {
     dofSetup(); // 画面1枚分の色と奥行き（DOF.rt）
@@ -11910,6 +12078,7 @@ function buildBranch() {
 }
 /* ---- 全体の組み立て（段階が変わった時、読み込み時） ---- */
 function buildWorld() {
+  shadowFresh(); // 物が変わったので、次の1コマで影を描き直す（engine.js SHADOW）
   W.ver = (W.ver || 0) + 1;
   homeSync();
   WS.stage = G.stage;
@@ -17567,6 +17736,12 @@ let G = null;
 // ふつうの続きと箱庭モードは、別々の場所に保存する（0.9.11までは、どちらも同じ場所だった）
 const SAVE_KEY = 'harunire-sanctuary-v1';
 const SAVE_KEYS = { normal: SAVE_KEY, hako: SAVE_KEY + '-hako' };
+// 保存の控え（2026-11-28、レビュー「コードの土台」）
+//   SAVE_BAK   … その日のはじめの保存の前に、前の保存を控えに取る（写真は入れない）。保存が読めなくなった時は、ここから続ける
+//   SAVE_ASIDE … 読めない保存・新しい版の保存を、消さずによけておく所（はじめからを選んでも、上書きされない）
+//   SAVE_JUMP  … 暦が大きく先へ進む前の姿（端末の時計が先へ進んでいた時に、calBack が戻す）
+const SAVE_BAK = SAVE_KEY + '-bak', SAVE_ASIDE = SAVE_KEY + '-aside', SAVE_JUMP = SAVE_KEY + '-jump', JUMP_DAYS = 30;
+const SAVE_NOTE = { broken: false, newer: false, fromBak: false, fail: false, told: false, bakDay: '' };
 const slotOf = (mode) => (mode === 'hakoniwa' ? 'hako' : 'normal');
 const DIARY_CATS = { friends: '新しい仲間', added: '追加されたもの', health: '動物の体調', daily: '動物の毎日', season: '季節のもの', news: 'ニュース', people: '支えてくれた人', event: 'イベント', gauge: 'ゲージの動き', photo: '写真', iki: 'いきもの' };
 const DEFAULT_MIX = { 1: ['donate', 'help', 'nature'], 2: ['donate', 'help', 'corp'], 3: ['help', 'policy', 'nature'], 4: ['donate', 'corp', 'nature'] };
@@ -19265,6 +19440,7 @@ function startDay(first) {
     dayClose(); // 前の日の日記を閉じる
     nDays = calDiff(G.date, calToday());
     if (nDays <= 0) { G.devOff = (G.devOff || 0) + 1 - nDays; nDays = 1; } // 点検や札から呼ばれた時は、1日先へ
+    if (nDays > JUMP_DAYS && G.mode === 'normal') jumpKeep(prevDate, addDays(G.date, nDays)); // 端末の時計のまちがいだった時に、戻せるように（calBack）
     kojiDaysPass(nDays, prevDate); junbiDaysPass(nDays, prevDate); // 工事の日数（留守の分も。koji.js）
     G.date = addDays(G.date, nDays); G.turn += nDays; // 現実の1日に1回。留守の分は数えだけ進める（出来事は1回分。減るものはない）
     DAY.newMonth = prevDate.slice(0, 7) !== G.date.slice(0, 7);
@@ -19609,10 +19785,13 @@ const GAME = {
     clearTimeout(GAME._st);
     G.savedAt = Date.now();
     const key = SAVE_KEYS[slotOf(G.mode)];
+    let ok = true;
+    saveBackupOnce(key);
     try {
       const copy = saveCopy({ photos: (G.photos || []).slice(-6), overnight: [] });
       localStorage.setItem(key, JSON.stringify(copy));
-    } catch (e) { try { const copy = saveCopy({ photos: [], overnight: [], coverThumbs: {} }); localStorage.setItem(key, JSON.stringify(copy)); } catch (e2) { /* 保存できない環境でも遊べる */ } }
+    } catch (e) { try { const copy = saveCopy({ photos: [], overnight: [], coverThumbs: {} }); localStorage.setItem(key, JSON.stringify(copy)); } catch (e2) { ok = false; /* 保存できない環境でも遊べる。ただし、黙ったままにしない */ } }
+    saveFailNote(!ok);
     cloudSave();
   },
   // スライダーを動かしている間は、何度も保存しない
@@ -19653,6 +19832,7 @@ const GAME = {
     startDay(true);
   },
   loadGame(o) {
+    o = saveSane(o);
     G = Object.assign(newState(o.mode || 'normal'), unpackSave(o));
     G.settings = Object.assign(newState('normal').settings, o.settings || {});
     G.animals.forEach(rosterFill);
@@ -19807,7 +19987,8 @@ const MIGRATIONS = [
 function migrateSave(from) {
   // 暦が変わる前の保存を、一度だけ控えておく（何かあった時に、取りまとめが戻せるように。画面には出さない）
   if (from < 3) { try { if (!localStorage.getItem('harunire-before-koyomi')) localStorage.setItem('harunire-before-koyomi', JSON.stringify(G)); } catch (e) { /* 入らなければ、なしで */ } }
-  for (const m of MIGRATIONS) if (from < m.to) { try { m.run(); } catch (e) { logErr(e, 'migrate ' + m.ver); } }
+  // 古い順に（to の小さい順。同じ to は、書いた順）。表は新しいものを上に書くので、ここで並べる
+  for (const m of MIGRATIONS.slice().sort((a, b) => a.to - b.to)) if (from < m.to) { try { m.run(); } catch (e) { logErr(e, 'migrate ' + m.ver); } }
   G.schema = SAVE_SCHEMA;
   try { diaryTidy(); } catch (e) { logErr(e, 'diaryTidy'); }
 }
@@ -19826,7 +20007,8 @@ function saveFileName(o) { return `harunire-save-${String(o.date || '').slice(0,
 function parseSaveFile(text) {
   let f = null; try { f = JSON.parse(text); } catch (e) { return null; }
   const o = f && f.app === SAVE_FILE.app && f.kind === SAVE_FILE.kind ? f.save : null;
-  if (!o || typeof o !== 'object' || o.v !== 1 || slotOf(o.mode) !== 'normal') return null;
+  parseSaveFile.newer = !!(o && typeof o === 'object' && (o.v > 1 || o.schema > SAVE_SCHEMA)); // 新しい版で書き出した続き（古い版で読むと、形がくずれる）
+  if (!o || typeof o !== 'object' || o.v !== 1 || slotOf(o.mode) !== 'normal' || parseSaveFile.newer) return null;
   if (typeof o.stage !== 'number' || !STAGES[o.stage] || typeof o.turn !== 'number' || !Array.isArray(o.animals) || typeof o.date !== 'string') return null;
   return o;
 }
@@ -19853,7 +20035,90 @@ function devGet(k) {
 }
 /* ---------- この端末への保存 ---------- */
 function readLocal(slot) {
-  try { const s = localStorage.getItem(SAVE_KEYS[slot]); if (!s) return null; const o = JSON.parse(s); return o && o.v === 1 && slotOf(o.mode) === slot ? o : null; } catch (e) { return null; }
+  let s = null;
+  try { s = localStorage.getItem(SAVE_KEYS[slot]); } catch (e) { return null; }
+  if (!s) return null;
+  let o = null; try { o = JSON.parse(s); } catch (e) { o = null; }
+  const mine = !!o && typeof o === 'object' && slotOf(o.mode) === slot;
+  if (mine && o.v === 1 && !(o.schema > SAVE_SCHEMA)) return o;
+  if (slot !== 'normal') return null;
+  // 読めない保存と、新しい版の保存は、消さずによけておく（「はじめから」を選んでも、残る）
+  try { if (localStorage.getItem(SAVE_ASIDE) !== s) localStorage.setItem(SAVE_ASIDE, s); } catch (e) { /* よけられなくても、先へ */ }
+  if (mine && (o.v > 1 || o.schema > SAVE_SCHEMA)) { SAVE_NOTE.newer = true; return null; } // 新しい版の続き：この版では開かない
+  SAVE_NOTE.broken = true;
+  // 前の日の控えがあれば、そこから
+  try { const b = JSON.parse(localStorage.getItem(SAVE_BAK) || 'null'); if (b && b.v === 1 && slotOf(b.mode) === slot && !(b.schema > SAVE_SCHEMA)) { SAVE_NOTE.fromBak = true; return b; } } catch (e) { /* 控えも読めない */ }
+  SAVE_NOTE.fromBak = false;
+  return null;
+}
+// はじめの画面に出す、保存についてのひとこと（何もなければ ''）
+function saveNoteText() {
+  if (SAVE_NOTE.newer) return '新しい版で保存した続きが、この端末にあります。ページを読み込み直すと、続きから遊べます（続きは、消さずに残しています）。';
+  if (SAVE_NOTE.broken) return SAVE_NOTE.fromBak ? '前の保存を読めなかったので、ひとつ前の日の控えから続けられます。' : '前の保存を読めませんでした（消さずに残しています）。「ファイルに保存」で作ったファイルがあれば、「ファイルから続きを読む」で戻せます。';
+  return '';
+}
+// その日のはじめの保存の前に、前の保存を控えに（写真と表紙の写しは入れない。1日に1回）
+function saveBackupOnce(key) {
+  if (key !== SAVE_KEY) return;
+  const today = isoOf(new Date()); if (SAVE_NOTE.bakDay === today) return; SAVE_NOTE.bakDay = today;
+  try {
+    if (devRead().bakDay === today) return;
+    const prev = localStorage.getItem(key); if (!prev) return;
+    const o = JSON.parse(prev); if (!o || o.v !== 1 || slotOf(o.mode) !== 'normal') return;
+    o.photos = []; o.coverThumbs = {}; o.overnight = [];
+    localStorage.setItem(SAVE_BAK, JSON.stringify(o)); devSet('bakDay', today);
+  } catch (e) { /* 控えが取れなくても、遊べる */ }
+}
+// この端末に保存できなかった時は、一度だけ知らせる（claude.ai に保存できている時は、知らせない）
+function saveFailNote(fail) {
+  SAVE_NOTE.fail = fail;
+  if (!fail || SAVE_NOTE.told || STORE.ok) return;
+  SAVE_NOTE.told = true;
+  setTimeout(() => { if (STARTED && SAVE_NOTE.fail) UI.toast('この端末に、続きを保存できていません。設定の「ファイルに保存」で、手元に残せます', 'news'); }, 1500);
+}
+// 読みこむ前に、形のおかしい所を直す（もとの保存は変えない）。
+//   ・表や数の形がちがう所は、はじめの値に　・段階と日付は、ありうる値に
+//   ・この版が知らない種の子は、消さずに parked に預かり、その種を知っている版で開いた時に丘へ戻す　・知らない種や群れの相談は、外す
+function saveSane(o0) {
+  const o = Object.assign({}, o0), d = newState(o.mode === 'hakoniwa' ? 'hakoniwa' : 'normal'), fixed = [];
+  for (const k in d) {
+    const dv = d[k], v = o[k]; if (v === undefined || dv === null || k === 'mode') continue;
+    const bad = Array.isArray(dv) ? !Array.isArray(v) : typeof dv === 'object' ? (!v || typeof v !== 'object' || Array.isArray(v)) : typeof dv !== typeof v;
+    if (bad) { delete o[k]; fixed.push(k); }
+  }
+  if (o.mode !== 'hakoniwa' && (typeof o.stage !== 'number' || !STAGES[o.stage])) { o.stage = Math.min(STAGES.length - 1, Math.max(1, Math.round(+o.stage) || 1)); fixed.push('stage'); }
+  if (typeof o.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.date) || isoOf(dateOf(o.date)) !== o.date) { o.date = isoOf(new Date()); fixed.push('date'); }
+  if (typeof o.turn !== 'number' || !isFinite(o.turn)) { o.turn = 1; fixed.push('turn'); }
+  const all = (o.animals || []).concat(Array.isArray(o.parked) ? o.parked : []);
+  o.animals = []; o.parked = [];
+  for (const a of all) { if (!a || typeof a !== 'object' || !a.sp) continue; (SPECIES[a.sp] ? o.animals : o.parked).push(a); }
+  if (o.parked.length) fixed.push('parked ' + o.parked.length); else delete o.parked;
+  if (o.requests) { const n = o.requests.length; o.requests = o.requests.filter((r) => r && SPECIES[r.sp] && Array.isArray(r.members) && r.members.length && (!r.group || ROSTER.some((x) => x.group === r.group))); if (o.requests.length !== n) fixed.push('requests'); }
+  if (fixed.length) logErr(new Error('保存の形を直しました：' + fixed.join('、')), 'saveSane');
+  return o;
+}
+// 暦が大きく先へ進む前の姿を、控えておく（startDay から。写真は入れない）
+function jumpKeep(from, to) {
+  try { localStorage.setItem(SAVE_JUMP, JSON.stringify({ from, to, save: saveCopy({ photos: [], overnight: [], coverThumbs: {} }) })); } catch (e) { /* 控えが取れなくても、進む */ }
+}
+// 丘の暦が、端末の今日より3日以上先にある（端末の時計が、先へ進んでいた）。
+//   進む前の控えがあれば、その姿へ戻す（先の日付で起きたことは、なかったことに）。なければ、今の姿のまま、暦だけを今日に合わせる
+//   （2日までは、時差のある土地へ動いた時にありうるので、そのまま待つ）
+function calBack() {
+  const today = calToday(); let bak = null, o = null;
+  try { bak = JSON.parse(localStorage.getItem(SAVE_JUMP) || 'null'); } catch (e) { bak = null; }
+  if (bak && bak.save && bak.save.v === 1 && bak.to > today && calDiff(bak.from, today) >= -2) {
+    o = Object.assign({}, bak.save, { photos: G.photos || [], coverThumbs: G.coverThumbs || {}, settings: G.settings, avatar: G.avatar, avatarChosen: G.avatarChosen });
+  } else {
+    o = saveCopy({ overnight: [] });
+    o.date = addDays(today, -1); // 1日前にしておくと、このあと、いつもの朝が来る
+    (o.animals || []).forEach((a) => { if (a.arrived && a.arrived > o.date) a.arrived = o.date; if (a.aged) { delete a.aged; a.elderly = false; } }); // 年を重ねたしるしは、月のはじめに、あらためて見る
+    if (o.okuri && o.okuri.start > o.date) o.okuri = null;
+  }
+  try { localStorage.removeItem(SAVE_JUMP); } catch (e) { /* なし */ }
+  logErr(new Error('暦を今日に合わせ直しました（' + G.date + ' → ' + o.date + '）'), 'calBack');
+  GAME.loadGame(o); GAME.save();
+  UI.toast('端末の日付が、先へ進んでいたようです。丘の暦を、今日に合わせ直しました', 'news');
 }
 // 箱庭モードは保存しない（0.9.15 から）。それより前に、ふつうの場所に入った箱庭モードの保存と、箱庭の場所の保存は片付ける
 function migrateLocal() {
@@ -21304,17 +21569,17 @@ Object.assign(UI, {
           <div class="name-row"><input id="sanct-name" type="text" maxlength="12" value="${esc(GAME.placeName())}" aria-label="サンクチュアリの名前" autocomplete="off"><span class="suffix">サンクチュアリ</span></div>
           <button class="btn small" data-act="rename">この名前にする</button>
           <p class="muted">門の看板、バス停、写真に入れる名前、画面の上の表示が変わります。空にすると「${DEFAULT_PLACE}」に戻ります。</p></div>
-        <div class="switch"><span>音を出す</span><input type="checkbox" data-act="toggle-sound" ${G.settings.sound ? 'checked' : ''}></div>
+        <label class="switch"><span>音を出す</span><input type="checkbox" data-act="toggle-sound" ${G.settings.sound ? 'checked' : ''}></label>
         <div class="field u-mt10"><label for="vol">音の大きさ</label><input id="vol" type="range" min="0.1" max="1" step="0.05" value="${G.settings.vol}"><span class="muted">動物の声や虫の音は、アクセント程度の小さな音です。このゲームに音楽（BGM）はありません。ほかのアプリで好きな音楽を聴きながらでも、風や鳥などの自然の音は、そのまま重なって鳴ります。iPhoneは消音モードだと鳴りません</span></div>
-        <div class="switch"><span>成長ゲージを表示する</span><input type="checkbox" data-act="toggle-gauge" ${G.settings.gauge ? 'checked' : ''} ${hk ? 'disabled' : ''}></div>
-        <div class="switch"><span>しばらく操作しないと、その場に座る</span><input type="checkbox" data-act="toggle-autosit" ${G.settings.autoSit !== false ? 'checked' : ''}></div>
-        ${G.mode === 'normal' && schoolOn() ? `<div class="switch"><span>学校モードでの、お別れの話<small>学校モードでは、お休みにしています。先生が選べば、出すこともできます（この端末だけ）</small></span><input type="checkbox" data-act="toggle-okuri-school" ${okuriSchoolOk() ? 'checked' : ''}></div>` : ''}${G.mode === 'normal' ? `<div class="switch"><span>年を重ねた子とのお別れの話<small>切ると、新しく始まりません。始まっていた子は、ゆっくり暮らし続けます</small></span><input type="checkbox" data-act="toggle-okuri" ${G.settings.okuri !== false ? 'checked' : ''}></div>` : ''}
+        <label class="switch"><span>成長ゲージを表示する</span><input type="checkbox" data-act="toggle-gauge" ${G.settings.gauge ? 'checked' : ''} ${hk ? 'disabled' : ''}></label>
+        <label class="switch"><span>しばらく操作しないと、その場に座る</span><input type="checkbox" data-act="toggle-autosit" ${G.settings.autoSit !== false ? 'checked' : ''}></label>
+        ${G.mode === 'normal' && schoolOn() ? `<label class="switch"><span>学校モードでの、お別れの話<small>学校モードでは、お休みにしています。先生が選べば、出すこともできます（この端末だけ）</small></span><input type="checkbox" data-act="toggle-okuri-school" ${okuriSchoolOk() ? 'checked' : ''}></label>` : ''}${G.mode === 'normal' ? `<label class="switch"><span>年を重ねた子とのお別れの話<small>切ると、新しく始まりません。始まっていた子は、ゆっくり暮らし続けます</small></span><input type="checkbox" data-act="toggle-okuri" ${G.settings.okuri !== false ? 'checked' : ''}></label>` : ''}
         <div class="field u-mt10"><span class="flabel">字の大きさ</span><div class="seg">${[['m', 'ふつう'], ['l', '大きめ']].map(([k, t]) => `<button data-act="text-size" data-v="${k}" class="${(G.settings.textSize || 'm') === k ? 'on' : ''}">${t}</button>`).join('')}</div><span class="muted u-block u-mt4">「大きめ」は、画面の字をすべて少し大きくします</span></div>
         <div class="field u-mt10"><span class="flabel">画面の表示</span><div class="seg">${[['all', 'すべて'], ['calm', '少なめ'], ['names', '名前だけ']].map(([k, t]) => `<button data-act="hud-lvl" data-v="${k}" class="${(G.settings.hud || 'all') === k ? 'on' : ''}">${t}</button>`).join('')}</div><span class="muted u-block u-mt4">「少なめ」は状態の札をしまいます。「名前だけ」は、動物と人の名前の札のほかは出しません。右上の重なった紙のボタンからも選べます（「景色だけ」と、座って好きな所から眺める「眺める」も）。</span></div>
         <div class="field u-mt10"><span class="flabel">名前の札</span><div class="seg">${[['near', 'すぐそばの子だけ'], ['all', 'まわりの子も'], ['off', '出さない']].map(([k, t]) => `<button data-act="labels-mode" data-v="${k}" class="${(G.settings.labels || 'near') === k ? 'on' : ''}">${t}</button>`).join('')}</div><span class="muted u-block u-mt4">「すぐそばの子だけ」は、景色が見やすいように、近くの数匹だけ。なでている子と、近くの案内の子の札は、いつも出ます。</span></div>
-        <div class="switch"><span>しぐさの意味を表示する</span><input type="checkbox" data-act="toggle-beh" ${G.settings.beh !== false ? 'checked' : ''}></div>
-        <div class="switch"><span>貼り絵の画風</span><input type="checkbox" data-act="toggle-paper" ${G.settings.paper !== false ? 'checked' : ''}></div>
-        <div class="switch"><span>かるい表示（古いスマホ向け）</span><input type="checkbox" data-act="toggle-lite" ${G.settings.lite ? 'checked' : ''}></div>
+        <label class="switch"><span>しぐさの意味を表示する</span><input type="checkbox" data-act="toggle-beh" ${G.settings.beh !== false ? 'checked' : ''}></label>
+        <label class="switch"><span>貼り絵の画風</span><input type="checkbox" data-act="toggle-paper" ${G.settings.paper !== false ? 'checked' : ''}></label>
+        <label class="switch"><span>かるい表示（古いスマホ向け）</span><input type="checkbox" data-act="toggle-lite" ${G.settings.lite ? 'checked' : ''}></label>
         <p class="muted">動きが重い時は、「かるい表示」をオンに。それでも重い時は「貼り絵の画風」を切ると、紙の加工をしない画面になります。</p>
         <p class="muted">ゲージを隠しても、小さな変化は起きます。ゲージは下がりません。</p>`;
       h += UI.schoolSec(); // 学校モード（2026-10-23。kmore.js）
@@ -21343,7 +21608,7 @@ Object.assign(UI, {
         if (UI.importPending) h += `<div class="confirm">${esc(UI.importText)}<div class="btn-row u-mt8"><button class="btn small primary" data-act="import-yes">読み込む</button><button class="btn small" data-act="import-no">やめる</button></div></div>`;
       }
       h += `</div><div class="sec"><h3>操作</h3>${IS_TOUCH ? `<div class="field"><span class="flabel">移動のしかた</span><div class="seg"><button data-act="ctl-mode" data-v="stick" class="${G.settings.ctl !== 'tap' ? 'on' : ''}">なぞって歩く＋タップ</button><button data-act="ctl-mode" data-v="tap" class="${G.settings.ctl === 'tap' ? 'on' : ''}">タップだけ</button></div></div>
-        <div class="switch"><span>歩くと、カメラがゆっくりうしろへまわる</span><input type="checkbox" data-act="toggle-follow" ${G.settings.camFollow === true ? 'checked' : ''}></div>
+        <label class="switch"><span>歩くと、カメラがゆっくりうしろへまわる</span><input type="checkbox" data-act="toggle-follow" ${G.settings.camFollow === true ? 'checked' : ''}></label>
         <div class="btn-row"><button class="btn small" data-act="ctl-help">操作のヒントを見る</button><button class="btn small" data-act="tut-start">はじめの案内</button></div>` : ''}<p class="lead-s">${IS_TOUCH ? (G.settings.ctl !== 'tap' ? `${WHERE.stick()}を指でなぞると、その向きへ歩きます（指を置いた所がスティックに）。${WHERE.look()}をなぞると見回します。` : 'ドラッグで見回します。') + `タップした場所へ歩き、動物をタップすると、その子の名札が出ます。名札から、カードを見たり、なでたりできます。${WHERE.view()}で、近く・ふつう・遠く。ピンチでも寄ったり離れたりできます。動物のカードは、近くで出る「〜のカードを見る」か、${WHERE.rail()}「動物」から開けます。` : 'WASDか矢印キーで歩きます（Shiftで小走り）。クリックした場所へ歩くこともできます。ドラッグで見回し、ホイールで寄ります。動物をクリックすると、そばへ行ってなでます。近くの動物のカードはEで開き、スタッフにはEで話しかけます。Escで閉じます。'}</p>
         ${IS_TOUCH ? '' : '<div class="btn-row u-mb8"><button class="btn small" data-act="tut-start">はじめの案内</button></div>'}
         <p class="muted">${STORE.ok ? '進み具合は、claude.aiのあなたのアカウントに保存されます。ほかの端末で開いても続きから遊べます。アルバムの写真は、この端末にだけ残ります。' : '進み具合は、このブラウザに保存されます。「続きをファイルに」で、ファイルにも残せます。'}</p></div>`;
@@ -22911,7 +23176,7 @@ Object.assign(UI, {
   // 設定の「学校モード」
   schoolSec() {
     return `<div class="sec school-sec"><h3>学校モード</h3>
-      <div class="switch"><span>学校モードにする</span><input type="checkbox" data-act="toggle-school" ${schoolOn() ? 'checked' : ''}></div>
+      <label class="switch"><span>学校モードにする</span><input type="checkbox" data-act="toggle-school" ${schoolOn() ? 'checked' : ''}></label>
       <p class="muted">授業や教室で遊ぶ時のための形です。寄付のページへの案内と、とくに重い「詳しく（大人の方へ）」をしまいます。子どもが読む1枚目は、そのままです。</p>
       <p class="muted">この端末に残ります。ゲームのアドレスの最後に「?school」をつけて開いても、学校モードになります（「?school=0」で、もとに戻ります）。</p></div>`;
   },
@@ -23225,6 +23490,7 @@ Object.assign(UI, {
     return names && sc.tag ? `${names}（${sc.tag}）` : names || sc.tag || '景色';
   },
   capture(frame, withName) {
+    shadowFresh(); // 影の地図を、この1枚のために描き直す（engine.js SHADOW）
     renderMain();
     const src = R.renderer.domElement;
     const sw = src.width, sh = src.height, scale = Math.min(1, 1100 / sw);
@@ -23312,7 +23578,7 @@ Object.assign(UI, {
     let text = '';
     try { text = file.size > 3e6 ? '' : await file.text(); } catch (e) { text = ''; }
     const o = text ? parseSaveFile(text) : null;
-    if (!o) { fail('このファイルは読み込めませんでした。「ファイルに保存」で作ったファイルを選んでください。'); return; }
+    if (!o) { fail(text && parseSaveFile.newer ? 'このファイルは、新しい版のはるにれの丘で保存した続きです。ページを読み込み直してから、もう一度お試しください。' : 'このファイルは読み込めませんでした。「ファイルに保存」で作ったファイルを選んでください。'); return; }
     const cur = G && STARTED && !G._backdrop && G.mode === 'normal' ? G : ((GAME.latestSave('normal') || {}).o || null);
     UI.importPending = o;
     UI.importText = `ファイルの続き（${STAGES[o.stage].name}・${fmtDate(o.date, true)}）を読み込みます。` + (cur ? `いまの続き（${STAGES[cur.stage].name}・${cur.date ? fmtDate(cur.date) : ''}）は、ファイルの続きに置き換わります。` : '') + 'アルバムの写真はファイルに入っていないので、空から始まります。';
@@ -26389,7 +26655,9 @@ function kojiAfterMorning() {
 function calWatch() {
   try {
     if (!STARTED || !G || G.mode === 'hakoniwa' || !$('#sheet').hidden || !$('#modal').hidden || UI.rest || $('#hud').hidden || UI.hudQuiet()) return;
-    if (calDiff(G.date, calToday()) > 0) startDay(false);
+    const d = calDiff(G.date, calToday());
+    if (d < -2) calBack(); // 丘の暦が、端末の今日より先にある（game.js）
+    else if (d > 0) startDay(false);
   } catch (e) { logErr(e, 'calWatch'); }
 }
 setInterval(calWatch, 4000);
@@ -30190,7 +30458,7 @@ function applyTextSize() { document.body.classList.toggle('text-l', !!(G && G.se
 function applyLite() {
   const lite = !!(G && G.settings && G.settings.lite) || window.HARU_LITE === 1; // HARU_LITE：止まった時の画面で「かるい表示で開く」を選んだ回（0.9.66）
   R.renderer.setPixelRatio(lite ? 1 : Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 1.6 : 2));
-  R.sun.castShadow = !lite;
+  R.sun.castShadow = !lite; shadowFresh();
   resize();
 }
 // 画面の大きさ（0.9.66）：iPhone のホーム画面から開いた直後などに、innerWidth・innerHeight が 0 のことがある。
@@ -30309,7 +30577,7 @@ function showStart() {
   const n = START.normal && START.normal.o;
   const bc = $('#start-continue'), bn = $('#start-normal');
   bc.hidden = !n;
-  if (n) $('#continue-sub').textContent = `${STAGES[n.stage].name}・${fmtDate(n.date, true)}`;
+  if (n) $('#continue-sub').textContent = `${(STAGES[n.stage] || STAGES[1]).name}・${fmtDate(n.date, true)}`; // 形のおかしい保存でも、はじめの画面は出す（読みこむ時に saveSane が直す）
   // 強い色は、ひとつだけ：続きがあれば「つづきから」、なければ「はじめから」
   bc.classList.toggle('primary', !!n); bn.classList.toggle('primary', !n);
   // 続きがある時は「つづきから」を大きく。「はじめから」と「箱庭モード」は、その下に小さく並べる
@@ -30317,6 +30585,7 @@ function showStart() {
   const note = $('#start-note');
   note.hidden = !n;
   note.textContent = `育てている続きは、${STORE.ok ? 'claude.aiのあなたのアカウント' : 'このブラウザ'}に保存しています。箱庭モードは保存せず、毎回すべてがそろった姿から始まります。`;
+  { const why = saveNoteText(); if (why) { note.hidden = false; note.textContent = n ? why + note.textContent : why; } } // 読めなかった保存・新しい版の保存のこと
   $('#start-confirm').hidden = true; $('#start-import-confirm').hidden = true;
   $('#start').scrollTop = 0; // 絵巻まで下りていても、もどる時は、はじめの画面から
   emakiWatch(); // 絵巻に近づいたら、場面の絵を模型で撮る（src/emaki.js）
@@ -30340,7 +30609,7 @@ function bootWith(data) {
     const n = START.normal && START.normal.o;
     if (!n) { startNormal(); return; }
     // 育てている続きがある時は、置き換わることを先に伝える
-    $('#start-confirm-text').textContent = `いま育てている続き（${STAGES[n.stage].name}）は消えて、はじめからになります。`;
+    $('#start-confirm-text').textContent = `いま育てている続き（${(STAGES[n.stage] || STAGES[1]).name}）は消えて、はじめからになります。`;
     $('#start-import-confirm').hidden = true; $('#start-confirm').hidden = false;
   });
   $('#start-confirm-yes').addEventListener('click', startNormal);
@@ -30427,6 +30696,7 @@ function bootGame() {
   }
   let first = true;
   function frame(now) {
+    if (!loopGate(now)) return; // はじめの画面の後ろは、1秒に 30 コマまで（下の loopGate）
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; time += dt;
     viewHeal(dt);
     if (G) {
@@ -30445,7 +30715,7 @@ function bootGame() {
       NM.water.opacity = 0.87 + Math.sin(time * 1.3) * 0.03;
       UI.frame(dt);
     }
-    renderMain();
+    if (first || drawGate(now, dt)) renderMain(); // パネルが画面を覆っている間は、描くのを間引く（中の時間は、毎コマ進める）
     if (first) { first = false; bootStep('frame'); }
   }
   bootStep('loop');
@@ -30463,6 +30733,30 @@ function bootGame() {
     if (hot && typeof hot.ready === 'function') { try { hot.ready((d) => bootWith(d || {})); } catch (e) { bootWith({}); } }
     else bootWith((hot && hot.data) || {});
   });
+}
+/* ---------------- コマの間引き（2026-11-29、レビュー H4・段階1「軽くする」） ---------------- */
+// LOOPX.back：はじめの画面の後ろ（いちばん重い場面。箱庭を上から、ゆっくり回るだけ）は、1秒に 30 コマまで
+// LOOPX.cover：パネルが画面の 85% より広く覆っている間は、描くのを 1秒に 12 コマほどに。動物や時間は、毎コマ進める（閉じた時に、とんで見えないように）
+const LOOPX = { last: -1e9, draw: -1e9, covered: false, t: 0, BACK_MS: 1000 / 31, COVER_MS: 1000 / 12.5, drawn: 0, skipped: 0 };
+function loopGate(now) {
+  if (!(G && G._backdrop && !STARTED)) { LOOPX.last = now; return true; }
+  if (now - LOOPX.last < LOOPX.BACK_MS) return false;
+  LOOPX.last = now; return true;
+}
+function coverCheck() {
+  try {
+    if (!STARTED || !document.body.classList.contains('sheet-open')) return false;
+    const sh = $('#sheet'); if (!sh || sh.hidden) return false;
+    const r = sh.getBoundingClientRect(), vw = window.innerWidth || 1, vh = window.innerHeight || 1;
+    const w = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)), h = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+    return w * h >= 0.85 * vw * vh;
+  } catch (e) { return false; }
+}
+function drawGate(now, dt) {
+  LOOPX.t += dt; if (LOOPX.t > 0.25) { LOOPX.t = 0; const c = coverCheck(); if (c !== LOOPX.covered) { LOOPX.covered = c; LOOPX.draw = -1e9; } } // 開いた・閉じた直後の1コマは、必ず描く
+  if (!document.body.classList.contains('sheet-open')) LOOPX.covered = false; // 閉じたら、すぐに元の速さへ
+  if (LOOPX.covered && now - LOOPX.draw < LOOPX.COVER_MS) { LOOPX.skipped++; return false; }
+  LOOPX.draw = now; LOOPX.drawn++; return true;
 }
 // 前に開いた時に、とちゅうで止まっていたら、重い準備の前に、止まった所を見せて選んでもらう（GitHub 版だけ。0.9.66）
 if (window.HARU_WEB === 1 && window.HARU_HOLD) bootSafe(window.HARU_HOLD, bootGame); else bootGame();
