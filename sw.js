@@ -4,7 +4,7 @@
 //   読めない時と、WAIT をすぎても届かない時だけ、しまっておいた写しを出す（届いたら、次のために写しを新しくする）
 // ・字体（fonts/）とアイコンは、しまっておいた写しを先に使う。字体は、版が変わっても消さない置き場（FONT_CACHE）に
 // ・three.js は、0.9.99 の次から、ページの中に入っている（2026-11-30、レビュー M9）。字体も、同じ所の fonts/ から（Google Fonts へは問い合わせない）
-const VER = '0.9.100';
+const VER = '0.9.101';
 const CACHE = 'harunire-' + VER;
 const PAGE = new URL('./', self.location).href;
 const CORE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
