@@ -92,6 +92,8 @@
 }
 /* 字の大きさ「大きめ」（0.9.46、設定から）：すべての字を 1.15 倍に。比はそのまま */
 body.text-l { --fs-xs: 13px; --fs-s: 14px; --fs-note: 15px; --fs-ui: 16px; --fs-body: 17px; --fs-body-l: 18px; --fs-head: 20px; --fs-head-l: 21px; --fs-title: 25px; --fs-name: 34px; }
+/* 「とても大きめ」（2026-12-02、コードの土台のレビューの段階4・M8）：1.3 倍。いちばん小さい字 11→14px、本文 15→20px */
+body.text-xl { --fs-xs: 14px; --fs-s: 16px; --fs-note: 17px; --fs-ui: 18px; --fs-body: 20px; --fs-body-l: 21px; --fs-head: 22px; --fs-head-l: 23px; --fs-title: 29px; --fs-name: 39px; }
 /*  紙芝居のような画面（0.9.39〜）
    ・画用紙（ざらっとした紙の地 --grain）に、墨の茶色の線（--sumi）。紙を重ねたような硬い影（--shadow）
    ・同じ丸ゴシック、うすい影のやわらかなカード、すりガラス、まん丸のボタンは使わない
@@ -105,6 +107,18 @@ button:focus-visible { outline: 2px solid var(--hay); outline-offset: 2px; }
 a:focus-visible { outline: 2px solid var(--hay); outline-offset: 2px; }
 input:focus-visible { outline: 2px solid var(--hay); outline-offset: 2px; }
 select:focus-visible { outline: 2px solid var(--hay); outline-offset: 2px; }
+/* だれでも遊べるように（2026-12-02、段階4）
+   ・読み上げだけに届く字（.sr-only）。パネルの見出しと、お話の窓は、開いた時にフォーカスが来る（daredemo.js）。見出しは、キーボードの時だけ枠
+   ・押せる所を 44px に（M7）：見た目はそのまま、小さいボタンに透明な ::before を重ねて、押せる範囲だけ広げる。
+     折り返して並ぶ物（しぼりこみ・切りかえ）は、入れ物を isolation: isolate にして、広げた所を、となりのボタンの下に置く（となりの押せる所を取らない）。
+     position は :where で、ほかの決まり（absolute など）があれば、そちらが勝つ。点検 tools/taxe.js */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+#sheet-title:focus, #modal-card:focus { outline: none; }
+#sheet-title:focus-visible { outline: 2px solid var(--hay); outline-offset: 3px; border-radius: var(--r-s); }
+:where(.icon-btn, .tabs button, .filters button, .seg button, .btn.small, #sheet-brief, #g-toggle, #co-skip, .st-head, .et-x) { position: relative; }
+.icon-btn::before, .tabs button::before, .filters button::before, .seg button::before, .btn.small::before, #sheet-brief::before, #g-toggle::before, #co-skip::before, .st-head::before, .et-x::before, #zen-btn::before, #view-btn::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+.filters, .seg { isolation: isolate; }
+.filters button::before, .seg button::before { z-index: -1; }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2; }
 /* 会話の中の動物の名前のあとに、種類の小さな絵 */
 svg.spi { width: 1.3em; height: 1.3em; vertical-align: -0.28em; margin: 0 .06em 0 .02em; fill: currentColor; stroke: none; color: var(--ink-2); display: inline-block; }
@@ -496,7 +510,7 @@ details.db .muted a { color: var(--lupine); }
 .chg:hover { border-color: var(--hay); }
 .chg i { width: 9px; height: 9px; border-radius: var(--r-round); flex: none; }
 .chg .go { margin-left: auto; font-weight: 700; flex: none; font-size: var(--fs-s); color: var(--pine); }
-.filters { display: flex; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; overflow: visible; margin: 0 0 12px; padding: 0; }
+.filters { display: flex; margin-bottom: 10px; flex-wrap: wrap; gap: 10px 6px; overflow: visible; margin: 0 0 12px; padding: 0; } /* 行の間 10px：押せる所を 44px に広げても、下の行のボタンにかからない（2026-12-02） */
 .filters button { color: var(--ink-2); font-size: var(--fs-s); padding: 3px 10px; flex: none; border: 1.5px solid var(--line-3); border-radius: var(--r-s); background: var(--card); font-weight: 500; }
 .filters button.on { background: var(--sumi); color: var(--paper); border-color: var(--sumi); }
 .album { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -1971,6 +1985,17 @@ body.brief #sheet-body .lead-s.open, body.brief #sheet-body p.muted.open { displ
   .sheet-foot svg { width: 18px; height: 18px; }
   #sheet.short .sheet-foot, #sheet.short .sheet-grip { display: none; }
 }
+/* 近くにいる子（2026-12-02、段階4）：読み上げとキーボードのための一覧。ふだんは見えず、キーボードでフォーカスが来た時だけ、左上に出る（daredemo.js） */
+.near { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.near:focus-within { width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; left: calc(var(--safe-l) + 12px); top: calc(var(--safe-t) + 64px); z-index: 9; width: min(300px, calc(100% - 24px)); padding: 10px 12px 12px; background-color: var(--paper); background-image: var(--grain); border: 2px solid var(--sumi); box-shadow: var(--shadow); border-radius: var(--r-m); color: var(--ink); }
+.near-h { font-size: var(--fs-note); margin: 0 0 6px; color: var(--ink-2); font-weight: 700; }
+.near ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.near button { width: 100%; text-align: left; min-height: 44px; padding: 6px 10px; border: 1.5px solid var(--line-3); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
+.near-sp { color: var(--ink-2); font-size: var(--fs-note); }
+.near-empty { margin: 0; font-size: var(--fs-note); }
+.near-empty[hidden] { display: none; }
+#hud > .near { pointer-events: none; } /* 見えない間は、景色のタップのじゃまをしない（#hud > * は auto） */
+#hud > .near:focus-within { pointer-events: auto; }
 /* 名札：動物をタップすると出る。顔と名前を押すとカード、右は「なでる」（2026-11-11） */
 .peek { display: flex; align-items: stretch; gap: 6px; width: max-content; max-width: calc(100vw - 20px); animation: peekIn .22s ease-out; }
 @keyframes peekIn { from { opacity: 0; } }
@@ -2095,13 +2120,14 @@ body.brief #sheet-body .lead-s.open, body.brief #sheet-body p.muted.open { displ
       <button type="button" data-open="photo"><svg><use href="#i-camera"/></svg><span>写真</span></button>
     </nav>
 
-    <div id="peek" class="peek" hidden><button type="button" class="pk-main" id="pk-main" aria-label="カードを開く"><span class="pk-av" id="pk-av"></span><span class="pk-tx"><strong id="pk-name"></strong><small id="pk-sub"></small></span><svg aria-hidden="true"><use href="#i-right"/></svg></button><button type="button" class="pk-pet" id="pk-pet"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>なでる</span></button></div>
+    <div id="peek" class="peek" hidden><button type="button" class="pk-main" id="pk-main"><span class="pk-av" id="pk-av" aria-hidden="true"></span><span class="pk-tx"><strong id="pk-name"></strong><small id="pk-sub"></small><span class="sr-only">、カードを開く</span></span><svg aria-hidden="true"><use href="#i-right"/></svg></button><button type="button" class="pk-pet" id="pk-pet"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>なでる</span></button></div>
+    <section id="near" class="near" aria-labelledby="near-h"><h2 id="near-h" class="near-h">近くにいる子</h2><p class="near-empty" id="near-empty">近くには、だれもいません</p><ul id="near-list"></ul></section>
     <div id="prompt" hidden><button type="button" id="prompt-btn"></button></div>
     <div id="bottom-right">
       <div id="end-tip" class="end-tip" hidden><button type="button" class="et-x" id="end-tip-x" aria-label="閉じる"><svg><use href="#i-close"/></svg></button><b>今日できることは、おしまい</b><span>作業の続きは、明日。また4つに戻ります。</span><small>急がなくて大丈夫。このまま歩いたり、ベンチで眺めたり、楽器を弾いたりしていても。</small></div>
       <button type="button" id="end-day" class="btn primary">今日はここまで</button>
     </div>
-    <button type="button" id="view-btn" class="view-btn" aria-label="視点を切りかえる"><svg><use href="#i-eye"/></svg><span id="view-name">ふつう</span></button>
+    <button type="button" id="view-btn" class="view-btn" title="視点を切りかえる"><svg aria-hidden="true"><use href="#i-eye"/></svg><span class="sr-only">視点：</span><span id="view-name">ふつう</span></button>
     <div id="stick" class="vstick" hidden aria-hidden="true"><i></i></div>
     <div id="hint"></div>
     <div id="toasts" aria-live="polite"></div>
@@ -2112,12 +2138,12 @@ body.brief #sheet-body .lead-s.open, body.brief #sheet-body p.muted.open { displ
 
   <aside id="sheet" hidden aria-label="パネル">
     <div class="sheet-grip" aria-hidden="true"><i></i></div>
-    <div class="sheet-head"><button type="button" id="sheet-back" class="icon-btn" aria-label="戻る" hidden><svg><use href="#i-left"/></svg></button><h2 id="sheet-title"></h2><button type="button" id="sheet-brief" class="sheet-brief" aria-pressed="false">説明を見る<i aria-hidden="true"></i></button><button type="button" id="sheet-set" class="icon-btn" aria-label="設定" title="設定" hidden><svg><use href="#i-gear"/></svg></button><button type="button" id="sheet-close" class="icon-btn" aria-label="閉じる"><svg><use href="#i-close"/></svg></button></div>
+    <div class="sheet-head"><button type="button" id="sheet-back" class="icon-btn" aria-label="戻る" hidden><svg><use href="#i-left"/></svg></button><h2 id="sheet-title" tabindex="-1"></h2><button type="button" id="sheet-brief" class="sheet-brief" aria-pressed="false">説明を見る<i aria-hidden="true"></i></button><button type="button" id="sheet-set" class="icon-btn" aria-label="設定" title="設定" hidden><svg><use href="#i-gear"/></svg></button><button type="button" id="sheet-close" class="icon-btn" aria-label="閉じる"><svg><use href="#i-close"/></svg></button></div>
     <div id="sheet-body"></div>
     <div class="sheet-foot"><button type="button" id="sheet-foot-back" hidden><svg><use href="#i-left"/></svg>もどる</button><button type="button" id="sheet-foot-close">とじる</button></div>
   </aside>
 
-  <div id="modal" hidden><div class="modal-card" id="modal-card" role="dialog" aria-modal="true"></div></div>
+  <div id="modal" hidden><div class="modal-card" id="modal-card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 
   <div id="photo-ui" hidden>
     <div class="photo-top"><span class="photo-tip" id="photo-tip"></span></div>
@@ -3524,7 +3550,7 @@ const QUESTS = []; // 今日のクエストの入れ物（2026-10-23。中身は
 /* 版の数字と、更新の記録（0.9.58 から data.js から分けた）。
    同時に動くセッションがあっても、ここを書きかえるのは「取りまとめ」のセッションだけ（docs/recipes/parallel.md） */
 const APP = {
-  version: '0.9.101', label: 'ベータテスト版', date: '2026年12月',
+  version: '0.9.102', label: 'ベータテスト版', date: '2026年12月',
   // ご意見の送り先（claude.ai の外で遊ぶ時も出るように、ゲームの中に持つ）
   // ご意見の送り先（0.9.26 から、メールではなく Google フォーム）
   contact: { form: 'https://docs.google.com/forms/d/e/1FAIpQLSdgJqfHECsHmITqt_SmSiokd6mo9tORm7hHo5p-myaBgJmTpQ/viewform', formName: 'はるにれの丘 ご意見・感想フォーム', dm: 'SNSでつながっている方は、DMでのご意見や感想も歓迎です' },
@@ -3532,6 +3558,7 @@ const APP = {
   try: ['毎日少しだけ開いてみる（日付が変わると、今日できることが4つに戻ります。日曜だけでも遊べます）', '「はじめから」で、はじまりの話から始めてみる（見つけた鶏に名前をつけ、庭へ移るまで、会いに行く）', '「はじめから」で、「若葉の牧場」まで育ててみる', '受け入れの相談で、動物を迎えてみる（受け入れの準備も）', '「行動」の「酪農家の森田さんと話す」で、牛と酪農の手帳を集める', '「運営のお金」で、収入・見通し・整備を見てみる', '下のメニューの「ひと息」から、ベンチ・楽器・夜空のドローンショー', '写真を撮って、アルバムを見る', 'スマホを横にして遊んでみる（左の親指でなぞって歩き、右の親指で見回す）', '週に一度の朝の「今朝のあなたは？」に答えて、休むと、まわりがどう見えてくるかを見る', '「箱庭モード」で、いちばん育った姿を歩く', 'はじめから育てている途中で箱庭モードへ行き、はじめの画面から、育てていた続きに戻ってみる', '右上の四角いボタンで、景色だけを全画面で見る', 'しばらく歩いて、天気や夕暮れが移ろうのを見る', '季節の小さな出来事を探す（春のツバメの巣、秋の赤とんぼ、冬の朝の霜柱など）', '働く人たちに話しかけて、続きのある話を聞く（人によって、間があきます。アルバイトさんは週末に。日記の「人の話」で読み直せます）', '動物のそばでしばらく眺めて、しぐさと気持ちを見つける（動物のカードの「見つけたしぐさ」に、喜怒哀楽ごとに残ります）', '「動物」の画面の「この丘の、これから」で、先の景色の目安を見る', '好きな物を置いたり、季節の備えをしたりして、「動物たちの暮らし」がどう変わるかを見る', '縁側の猫小屋のあたりで、地域猫たちと過ごす（ゆっくりまばたきを返してくれるかも）', 'ちくわとがんもの庭で、横を向いてしゃがみ、じっと待ってみる', '写真を撮った日の日記で、表紙の写真を選び直す', '動物をタップしてなでる。カードからは「ブラッシング」も。性格によって反応が変わります', 'Second Life Sanctuary へ出かけて、ロッティさんと話してみる（門の外のバス停から）', 'スマホで、画面の下のほうをなぞって歩く。左下の「視点」で近く・ふつう・遠く', '今日できることを使いきっても、急がずに、しばらく眺めたり、楽器を弾いたりしてみる', '働く人たちに何度か話しかけて、話し方や話題の違いを見る', '写真を大きく見て「保存する」', '柵の中で、しばらく何もしないで待ってみる', '仲間から離れて、ひとりで過ごしている動物を見つけて、そっと見守る', '昼のあいだ、牛やヤギが敷地のどこまで歩いていくか、しばらく眺める', '「箱庭モード」で、アヒルのなぎと牛のつきが一緒に歩いているところを探す', '夏の晴れた日に、池に入って涼んでいる子を探す', '池のそばのテーブルやベンチに座って、しばらく眺める', '池のふちのカエルに、そっと近づいてみる', '晴れた夜に、空を見上げて星を探す', '「設定」の「続きをファイルに」で続きを保存し、ほかの端末やブラウザで読み込んでみる', '朝、鶏小屋の前の卵を探して、割って鶏たちに返す', '牛のそばで、耳の黄色い耳標を探す（カードには耳の番号）'],
   known: ['古いスマホでは動きが重いことがあります。設定の「かるい表示」を試してください', '音は、画面に一度ふれてから鳴ります。iPhoneは消音モードだと鳴りません', 'アルバムの写真は、その端末にだけ残ります', 'お金や工事の金額は、ゲームのための目安です', '季節・行事・育った姿を変えるボタンは、テスト用です'],
   log: [
+    ['0.9.102', '2026年12月18日', 'だれでも遊びやすいように。小さなボタンは、まわりを押しても届くようにし、設定の字の大きさに「とても大きめ」を足しました。キーボードや読み上げ（VoiceOver など）でも、パネルの中で迷わないようにしました。'],
     ['0.9.101', '2026年12月2日', 'iPhone・iPad の Safari で遊ぶ時の「ホーム画面に置く」案内を、はじめての日から出すようにしました（前は3日目から）。Safari では、1週間ほど開かない日が続くと続きが消えることがあるので、そのわけも、ひとこと添えました。'],
     ['0.9.100', '2026年12月1日', '同じ端末の2つの画面（タブ）で丘を開いても、古いほうの画面が、新しい続きを上書きしないようにしました。端末の都合で景色が描けなくなっても、戻れば元どおりになります。丘を動かす部品と字体を、外のサーバーに頼らず、丘と同じ所から読むようにしました（はじめて開く時に、止まりにくくなります）。'],
     ['0.9.99', '2026年11月30日', '続きを、いっそう消えにくくしました。前の日の控えを1つ取っておきます。端末の日付が先へ進んでしまった時も、丘の暦を今日に合わせ直します。設定のスイッチは、字を押しても切りかわります。丘が、少し軽くなりました（はじめの画面、パネルを開いている間、歩いている時）。影の作り方を見直して、立って眺めている時の、影のこまかな揺れも静かになっています。'],
@@ -7766,6 +7793,8 @@ function initInput(canvas, onTap) {
   window.addEventListener('keydown', (e) => {
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    // キーボードで動いている時（:focus-visible）は、ボタンの上のスペースは「押す」、パネルや窓の中の矢印は「送る」に（段階4、2026-12-02）。マウスで押したあとは、前のまま歩く
+    { const t = e.target; if ((e.code === 'Space' || e.code.startsWith('Arrow')) && t && t !== document.body && t.closest && typeof focusKb === 'function' && focusKb(t) && (e.code === 'Space' ? t.closest('button, a[href], summary, [role="button"], [role^="menuitem"]') : t.closest('#sheet, #modal, #start, #hud-menu, #near'))) return; }
     INPUT.keys[e.code] = true;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   });
@@ -20383,7 +20412,8 @@ const BEH_COND = {
 const CAT_ICON = { friends: 'i-paw', added: 'i-spark', health: 'i-heart', daily: 'i-leaf', season: 'i-flower', news: 'i-doc', people: 'i-people', event: 'i-moon', gauge: 'i-spark', photo: 'i-camera' };
 
 function itemTop(e) { const r = e.m.root; if (r.userData.top === undefined) { const b = new THREE.Box3().setFromObject(r); r.userData.top = isFinite(b.max.y) ? b.max.y - r.position.y + 0.25 : 1.4; } return r.userData.top; }
-function heartsHtml(t) { let s = '<span class="hearts" aria-label="信頼">'; for (let i = 0; i < 5; i++) s += `<svg class="${t >= (i + 1) * 2 ? 'f' : ''}"><use href="#i-heart"/></svg>`; return s + '</span>'; }
+// 信頼のハート：読み上げにも、見えているハートと同じことを（role="img"。2026-12-02、段階4・L6）
+function heartsHtml(t) { let s = `<span class="hearts" role="img" aria-label="信頼（ハート5つのうち${Math.max(0, Math.min(5, Math.floor((t || 0) / 2)))}つ）">`; for (let i = 0; i < 5; i++) s += `<svg class="${t >= (i + 1) * 2 ? 'f' : ''}"><use href="#i-heart"/></svg>`; return s + '</span>'; }
 
 /* ---------- 働く人たちの会話を選ぶ（chatter.js の言葉から） ---------- */
 function chatOk(tags) {
@@ -20606,6 +20636,7 @@ const UI = {
     $('#photo-last').addEventListener('click', () => UI.viewLastPhoto());
     window.addEventListener('keydown', (e) => {
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.code === 'Enter' && e.target && e.target !== document.body && e.target.closest && e.target.closest('button, a[href], summary, [role="button"], [role^="menuitem"], [tabindex]') && typeof focusKb === 'function' && focusKb(e.target)) return; // キーボードでボタンにいる時の Enter は、そのボタンを押すだけ（段階4。前は、景色の近くの物とも話した）
       if (e.code === 'KeyE' || e.code === 'Enter') { if (!$('#hud').hidden && $('#modal').hidden) { const n = nearestInteractable(); if (n) UI.interact(n); } }
       if (e.code === 'Escape') { if (UI.zenOn) UI.zen(false); else if (!$('#modal').hidden) UI.closeModal(); else if (UI.rest) UI.endRest(); else if (!$('#photo-ui').hidden) UI.closePhoto(); else if (UI.placeItemId || UI.removeMode) UI.endPlace(); else UI.closeSheet(); }
     });
@@ -20677,6 +20708,7 @@ const UI = {
   // 吹き出しが出ている時は、近くの案内（「〜と話す」など）を、吹き出しの上へ
   promptAboveTip() {
     const pr = $('#prompt'); if (!pr) return;
+    UI.toastAvoidPrompt();
     if (!document.body.classList.contains('end-tip-on')) { pr.style.bottom = ''; return; }
     requestAnimationFrame(() => {
       const t = $('#end-tip').getBoundingClientRect(); pr.style.bottom = '';
@@ -20829,10 +20861,20 @@ const UI = {
     // 横の低い画面で、はじめの案内が上のまんなかにある時：知らせは、左上の札の下へ（案内のあいだ、小さな案内は出ないので空いている。下の「話す」に重ならないように）
     if (coOn && isYoko() && !open && !document.body.classList.contains('coach-top') && st) {
       const t = $('#hud-top').getBoundingClientRect(), x0 = $('#hud').getBoundingClientRect().left || 0;
-      if (t.width > 200) { box.style.left = `${Math.round((t.left + t.right) / 2 - x0)}px`; box.style.width = `${Math.round(t.width)}px`; box.style.top = `${Math.round(t.bottom - y0 + 8)}px`; return; }
+      if (t.width > 200) { box.style.left = `${Math.round((t.left + t.right) / 2 - x0)}px`; box.style.width = `${Math.round(t.width)}px`; box.style.top = `${Math.round(t.bottom - y0 + 8)}px`; UI.toastAvoidPrompt(); return; }
     }
     if (coOn) { const r = UI.coachRest(); if (r && r.height) top = Math.max(top || 0, Math.round(r.bottom - y0 + 8)); } // 吹き出しの時も、いつもの場所の下に
     box.style.top = top === null ? '' : `${top}px`;
+    UI.toastAvoidPrompt();
+  },
+  // 知らせが、下の「話す」のボタンにかかる時は、知らせの幅をせばめて、ボタンの左に収める（字が「とても大きめ」の、低い横の画面で。2026-12-02、段階4）
+  toastAvoidPrompt() {
+    const box = $('#toasts'), pr = $('#prompt'); if (!box || !pr || pr.hidden || !box.childElementCount) return;
+    const tb = box.getBoundingClientRect(), pb = pr.getBoundingClientRect();
+    if (!pb.width || tb.bottom <= pb.top - 4 || tb.right <= pb.left || tb.left >= pb.right) return;
+    const x0 = $('#hud').getBoundingClientRect().left || 0, w = Math.round(pb.left - 8 - tb.left);
+    if (w < 200) return;
+    box.style.width = `${w}px`; box.style.left = `${Math.round(tb.left + w / 2 - x0)}px`;
   },
   /* ---------- はじめの案内（0.9.36）：自分で動かしながら、できることと、目指す方向をつかむ。とばせる ----------
      一歩ずつ、やってみたら次へ。全部を教えない。設定の「はじめの案内」から、いつでももう一度 */
@@ -21075,6 +21117,7 @@ const UI = {
 
   /* ---------- パネル ---------- */
   openSheet(name, arg, push) {
+    if (UI.focusOpen) UI.focusOpen(!!(push && UI.cur && !$('#sheet').hidden)); // フォーカス：開いたボタンを覚え、見出しへ（段階4、daredemo.js）
     if (push && UI.cur && !$('#sheet').hidden) UI.stack.push(UI.cur); else if (!push) UI.stack = [];
     UI.cur = { name, arg }; UI.confirm = null;
     if (name === 'card' || name === 'actions' || name === 'vision') UI.tutMark(name === 'actions' ? 'act' : name);
@@ -21092,14 +21135,14 @@ const UI = {
   back() {
     const p = UI.stack.pop(); if (!p) { UI.closeSheet(); return; }
     if (UI.cur && UI.cur.name === 'avatar') { camShift(0); UI.avatarDone(); $('#sheet').classList.remove('short'); if (STARTED) $('#hud').hidden = false; }
-    UI.cur = p; UI.render(true);
+    UI.cur = p; if (UI.focusBack) UI.focusBack(p); UI.render(true);
   },
   closeSheet() {
     if (UI.cur && UI.cur.name === 'avatar') {
       camShift(0); UI.avatarDone(); if (STARTED) $('#hud').hidden = false;
       const then = UI.cur.arg && UI.cur.arg.then;
       if (then && G && !G.avatarChosen) { G.avatarChosen = true; GAME.save(); setTimeout(then, 0); }
-    } $('#sheet').classList.remove('short'); $('#sheet').hidden = true; document.body.classList.remove('sheet-open'); UI.cur = null; UI.stack = []; document.querySelectorAll('#rail button').forEach((b) => b.classList.remove('on')); if (UI.onClose) { const f = UI.onClose; UI.onClose = null; f(); } UI.toastPlace(); },
+    } $('#sheet').classList.remove('short'); $('#sheet').hidden = true; document.body.classList.remove('sheet-open'); UI.cur = null; UI.stack = []; document.querySelectorAll('#rail button').forEach((b) => b.classList.remove('on')); if (UI.onClose) { const f = UI.onClose; UI.onClose = null; f(); } UI.toastPlace(); if (UI.focusClose && $('#sheet').hidden) UI.focusClose(); },
   // fresh：新しく開いた画面（開く・戻る・タブやページを変える）は、いつもいちばん上から。
   // 同じ画面でボタンを押した時の描き直しだけ、見ていた位置のまま
   render(fresh) {
@@ -21109,6 +21152,7 @@ const UI = {
     // 中身を作るところで何かがうまくいかなくても、前の画面を残さず、先へ進むボタンは出す
     let out; try { out = V(c.arg); } catch (err) { logErr(err, 'panel:' + c.name); out = UI.renderFallback(c); }
     const opened = fresh ? [] : [...body.querySelectorAll('details[open] > summary')].map((x) => x.textContent);
+    const fk = UI.focusBefore ? UI.focusBefore(body) : null; // 作り直すと、押したボタンが消えて、フォーカスが body に落ちる。同じボタンへ戻す（段階4）
     body.innerHTML = out.html;
     if (opened.length) body.querySelectorAll('details > summary').forEach((x) => { if (opened.includes(x.textContent)) x.parentElement.open = true; });
     // タブは、スクロールしても上に残す（どこにいるか分かるように）
@@ -21122,6 +21166,7 @@ const UI = {
     if (fresh || out.keepScroll === false) { body.scrollTop = 0; requestAnimationFrame(() => { body.scrollTop = 0; UI.stickCheck(); }); }
     else body.scrollTop = st;
     UI.stickCheck();
+    if (UI.focusAfter) UI.focusAfter(body, fk);
   },
   renderFallback(c) {
     let h = schoolOn() ? '<p class="lead-s">ごめんなさい。この画面を、うまく表示できませんでした。</p>'
@@ -21150,6 +21195,7 @@ const UI = {
   onClick(e) {
     UI._tapAt = performance.now();
     const b = e.target.closest('[data-act]'); if (!b) return;
+    if (UI.focusHit) UI.focusHit(b);
     const a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
     const find = (x) => G.animals.find((q) => String(q.id) === String(x));
     if (a.startsWith('q-') && UI.questAct && UI.questAct(a, v, id)) return; // 今日のクエストと図鑑（quest.js）
@@ -21225,7 +21271,7 @@ const UI = {
       case 'toggle-labels': G.settings.labels = UI.showLabels ? 'off' : 'near'; UI.render(); break;
       case 'hud-lvl': UI.setHud(v); UI.render(); break;
       case 'vis-go': { const n2 = +v; if (n2 >= 1 && n2 <= 5) { UI.visSel = n2; UI.render(true); } break; }
-      case 'text-size': G.settings.textSize = v === 'l' ? 'l' : 'm'; applyTextSize(); GAME.save(); UI.render(); break;
+      case 'text-size': G.settings.textSize = v === 'l' || v === 'xl' ? v : 'm'; applyTextSize(); GAME.save(); UI.render(); break;
       case 'labels-mode': G.settings.labels = v; UI.showLabels = v !== 'off'; GAME.save(); UI.render(); break;
       case 'toggle-beh': G.settings.beh = G.settings.beh === false; if (G.settings.beh === false) UI.behHide(true); GAME.save(); break;
       case 'toggle-autosit': G.settings.autoSit = G.settings.autoSit === false; GAME.save(); UI.render(); break;
@@ -21554,7 +21600,7 @@ Object.assign(UI, {
       if (a.sponsor) pills.push('<span class="pill ok">里親になっています</span>');
       if (y) pills.push(`<span class="pill warn">今日で${y}年</span>`);
       if (diet) pills.push('<span class="pill">おやつはお休み中</span>');
-      let h = `<div class="ac-hero"><button class="av av3d" type="button" data-act="ani-3d" data-id="${a.id}" style="${avStyle(a)}" aria-label="${esc(a.name)}の模型を、大きく見る"><span class="av3d-tag" aria-hidden="true">模型を見る</span></button><div class="ac-id"><h3>${esc(a.name)}</h3><div class="ac-meta"><span class="ac-sp"><svg class="spi"><use href="#sp-${a.sp}"/></svg>${sp.name}</span><span>${a.ageText ? esc(a.ageText) : animalAgeWord(a)}</span></div><div class="ac-trust"><span>なかよし度</span>${heartsHtml(a.trust)}</div></div></div>${pills.length ? `<div class="ac-pills">${pills.join('')}</div>` : ''}`;
+      let h = `<div class="ac-hero"><button class="av av3d" type="button" data-act="ani-3d" data-id="${a.id}" style="${avStyle(a)}" aria-label="${esc(a.name)}の模型を見る"><span class="av3d-tag" aria-hidden="true">模型を見る</span></button><div class="ac-id"><h3>${esc(a.name)}</h3><div class="ac-meta"><span class="ac-sp"><svg class="spi"><use href="#sp-${a.sp}"/></svg>${sp.name}</span><span>${a.ageText ? esc(a.ageText) : animalAgeWord(a)}</span></div><div class="ac-trust"><span>なかよし度</span>${heartsHtml(a.trust)}</div></div></div>${pills.length ? `<div class="ac-pills">${pills.join('')}</div>` : ''}`;
       { const B = UI.behParts(a); if (B && B.now) h += B.now; }
       // この子のこと（0.9.38）：いつも見える所に。はじめは性格と好きなことのひとつ。一緒に過ごすほど、好きなこと・苦手・仲良しが書き足される
       { const K = GAME.knowOf(a), unk = (t) => `<span class="unk">${t}</span>`;
@@ -21673,7 +21719,7 @@ Object.assign(UI, {
         <label class="switch"><span>成長ゲージを表示する</span><input type="checkbox" data-act="toggle-gauge" ${G.settings.gauge ? 'checked' : ''} ${hk ? 'disabled' : ''}></label>
         <label class="switch"><span>しばらく操作しないと、その場に座る</span><input type="checkbox" data-act="toggle-autosit" ${G.settings.autoSit !== false ? 'checked' : ''}></label>
         ${G.mode === 'normal' && schoolOn() ? `<label class="switch"><span>学校モードでの、お別れの話<small>学校モードでは、お休みにしています。先生が選べば、出すこともできます（この端末だけ）</small></span><input type="checkbox" data-act="toggle-okuri-school" ${okuriSchoolOk() ? 'checked' : ''}></label>` : ''}${G.mode === 'normal' ? `<label class="switch"><span>年を重ねた子とのお別れの話<small>切ると、新しく始まりません。始まっていた子は、ゆっくり暮らし続けます</small></span><input type="checkbox" data-act="toggle-okuri" ${G.settings.okuri !== false ? 'checked' : ''}></label>` : ''}
-        <div class="field u-mt10"><span class="flabel">字の大きさ</span><div class="seg">${[['m', 'ふつう'], ['l', '大きめ']].map(([k, t]) => `<button data-act="text-size" data-v="${k}" class="${(G.settings.textSize || 'm') === k ? 'on' : ''}">${t}</button>`).join('')}</div><span class="muted u-block u-mt4">「大きめ」は、画面の字をすべて少し大きくします</span></div>
+        <div class="field u-mt10"><span class="flabel">字の大きさ</span><div class="seg">${[['m', 'ふつう'], ['l', '大きめ'], ['xl', 'とても大きめ']].map(([k, t]) => `<button data-act="text-size" data-v="${k}" class="${(G.settings.textSize || 'm') === k ? 'on' : ''}">${t}</button>`).join('')}</div><span class="muted u-block u-mt4">「大きめ」「とても大きめ」は、画面の字をすべて大きくします</span></div>
         <div class="field u-mt10"><span class="flabel">画面の表示</span><div class="seg">${[['all', 'すべて'], ['calm', '少なめ'], ['names', '名前だけ']].map(([k, t]) => `<button data-act="hud-lvl" data-v="${k}" class="${(G.settings.hud || 'all') === k ? 'on' : ''}">${t}</button>`).join('')}</div><span class="muted u-block u-mt4">「少なめ」は状態の札をしまいます。「名前だけ」は、動物と人の名前の札のほかは出しません。右上の重なった紙のボタンからも選べます（「景色だけ」と、座って好きな所から眺める「眺める」も）。</span></div>
         <div class="field u-mt10"><span class="flabel">名前の札</span><div class="seg">${[['near', 'すぐそばの子だけ'], ['all', 'まわりの子も'], ['off', '出さない']].map(([k, t]) => `<button data-act="labels-mode" data-v="${k}" class="${(G.settings.labels || 'near') === k ? 'on' : ''}">${t}</button>`).join('')}</div><span class="muted u-block u-mt4">「すぐそばの子だけ」は、景色が見やすいように、近くの数匹だけ。なでている子と、近くの案内の子の札は、いつも出ます。</span></div>
         <label class="switch"><span>しぐさの意味を表示する</span><input type="checkbox" data-act="toggle-beh" ${G.settings.beh !== false ? 'checked' : ''}></label>
@@ -22662,8 +22708,8 @@ Object.assign(UI, {
     d.open = false; btn.remove();
     if (sc && st != null) sc.scrollTop = st;
   },
-  modal(html) { UI._modalAt = performance.now(); $('#modal-card').classList.remove('fluffy', 'sp-on', 'sp-done', 'sp-end'); fleeceOn($('#modal-card'), false); $('#modal-card').innerHTML = html; $('#modal').hidden = false; document.body.classList.add('modal-open'); UI.blockMove = true; UI.speechPage(); },
-  closeModal() { $('#modal').hidden = true; document.body.classList.remove('modal-open'); UI.blockMove = false; UI.sp = null; },
+  modal(html) { const wasHidden = $('#modal').hidden; UI._modalAt = performance.now(); $('#modal-card').classList.remove('fluffy', 'sp-on', 'sp-done', 'sp-end'); fleeceOn($('#modal-card'), false); $('#modal-card').innerHTML = html; $('#modal').hidden = false; document.body.classList.add('modal-open'); UI.blockMove = true; UI.speechPage(); if (UI.modalOpenA11y) UI.modalOpenA11y(wasHidden); }, // 後ろを inert に、窓へフォーカス（段階4、daredemo.js）
+  closeModal() { $('#modal').hidden = true; document.body.classList.remove('modal-open'); UI.blockMove = false; UI.sp = null; if (UI.modalCloseA11y) UI.modalCloseA11y(); },
   // 人が話す小窓は、4〜5行ずつに区切って、吹き出しで1つずつ（2026-11-01、Daiさん：何段落も一気に出ると、読まない人もいる。タップすると次へ）。
   // 「」で話す言葉（か、.dialog-who[data-talk] の人の言葉）がある小窓だけ。続いている言葉（p.said・p.you）を区切り、最後まで読むと、そのあとの返事やボタンが出る。
   // ふちは、もこもこ（ui.js の fleeceSvg）。試験では UI.spOff で止められる（tools/h.js）。区切り方は speechSplit・speechMerge
@@ -23070,6 +23116,7 @@ Object.assign(UI, {
   },
   frame(dt) {
     UI.viewOffset(dt);
+    if (UI.nearTick) UI.nearTick(); // 近くにいる子の、見えない一覧（1秒に1回。段階4、daredemo.js）
     { const now = performance.now(); if (now - (UI._idleChk || 0) > 500 && !OCHA.on && !SLSV.on) { UI.knowWatch((now - (UI._idleChk || now)) / 1000); UI._idleChk = now; if ($('#toasts').childElementCount && !sheetBelow()) UI.toastPlace(); UI.idleSit(); UI.benchStop(); UI.firstDayTips(); if (typeof michiMeetFrame === 'function') michiMeetFrame(); const vn = CAM.focusView && CAM.focus ? 'もどる' : CAM_VIEWS[camViewIndex()].n, el = $('#view-name'); if (el && el.textContent !== vn) el.textContent = vn; } }
     // 時間帯（朝・昼・夕方・夜）は、変わった時だけ書きかえる
     const tn = todName(SKY.t); if (tn !== UI._tod) { UI._tod = tn; const el = $('#t-tod'); if (el) el.textContent = tn; }
@@ -23163,7 +23210,7 @@ Object.assign(UI, {
         const verb = n.kind === 'inspot' ? '' : n.kind === 'slsgo' ? 'から、SLS へ出かける' : n.kind === 'slsspot' ? (n.ent.verb || '') : n.kind === 'ocha' ? (W.ocha && W.ocha.kind === 'hut' ? 'に入る' : 'を見る') : n.kind === 'animal' ? 'のカードを見る' : n.kind === 'okuristone' ? 'を読む' : n.kind === 'npc' || n.kind === 'kojiman' || n.kind === 'junbiman' ? 'と話す' : n.kind === 'pickup' ? 'を拾う' : n.kind === 'bench' ? (n.ent.seatName ? 'に座る' : 'ベンチに座る') : n.kind === 'item' || n.kind === 'evitem' || n.kind === 'egg' ? 'を見る' : 'をそっと見る';
         E.promptBtn.innerHTML = `${esc(name)}${verb}${IS_TOUCH ? '' : ' <kbd>E</kbd>'}`;
       }
-      pr.hidden = false;
+      if (pr.hidden) { pr.hidden = false; if (UI.toastAvoidPrompt) UI.toastAvoidPrompt(); } // 出た時だけ：知らせにかかるなら、知らせをせばめる（段階4）
     } else { pr.hidden = true; UI.lastPrompt = null; }
   },
 
@@ -30553,6 +30600,141 @@ UI.homeTip = () => {
     <div class="btn-row"><button class="btn small primary" data-act="close-modal">閉じる</button></div>`);
 };
 if (homeWeb()) setInterval(homeTick, 2000);
+/* ---------- だれでも遊べるように（コードの土台のレビューの段階4、2026-12-02、s/daredemo） ----------
+   キーボードや読み上げ（VoiceOver など）で遊ぶ人のための、見えない所の手入れ。画面の見た目と遊び方は変えない。
+   ・フォーカス（M6）：パネルを開いたら見出しへ。中で押して作り直しても、同じボタンへ戻す。閉じたら、開いたボタンへ。
+     お話の窓（#modal）は、開いている間、後ろを inert に（Tab も読み上げも、窓の外へ出ない）。閉じたら、開く前の所へ
+   ・近くにいる子（レビュー 8 章）：3D の中のことは読み上げに届かないので、近くにいる子を、見えない一覧（ボタン）にする。
+     押すと、タップした時と同じ名札が開く。キーボードでフォーカスが来た時だけ、画面にも出る
+   呼ぶ所：ui.js の openSheet・render・back・closeSheet・onClick、ui-world.js の modal・closeModal・frame */
+
+// ボタンを、作り直したあとも見つけられる「しるし」に（data-act・data-v・data-id。ないものは summary の字か id）
+function focusKeyOf(el) {
+  if (!el || el === document.body || !el.closest) return null;
+  const b = el.closest('[data-act], summary, button[id], a[id]');
+  if (!b) return null;
+  if (b.dataset && b.dataset.act) return 'a:' + b.dataset.act + '|' + (b.dataset.v || '') + '|' + (b.dataset.id || '');
+  if (b.matches('summary')) return 's:' + b.textContent.trim();
+  if (b.id) return '#' + b.id;
+  return null;
+}
+function focusFind(root, key) {
+  if (!root || !key) return null;
+  for (const el of root.querySelectorAll('[data-act], summary, button[id], a[id]')) if (focusKeyOf(el) === key && el.getClientRects().length && !el.disabled) return el;
+  return null;
+}
+// 画面を動かさずにフォーカスを置く（iPhone で、ページが勝手にずれないように）
+function focusSoft(el) { if (!el || !el.focus) return false; try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { return false; } } return document.activeElement === el; }
+// 文字を入れている所からは、フォーカスを取らない（スマホのキーボードが閉じてしまうので）
+function focusTyping() { const a = document.activeElement; return !!(a && a !== document.body && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && !(a.type === 'range' || a.type === 'checkbox' || a.type === 'radio')); }
+// 開いたボタン：フォーカスのある所。なければ、少し前に指で押したボタン（iPhone の Safari は、押してもボタンにフォーカスが行かない）
+function focusOpener(a, inside) {
+  const ok = (el) => !!el && el !== document.body && el.isConnected && !inside.contains(el) && !el.closest('#modal');
+  if (ok(a)) return a;
+  const d = UI._lastDown;
+  if (d && performance.now() - d.t < 1000 && ok(d.el)) return d.el;
+  return null;
+}
+document.addEventListener('pointerdown', (e) => { const b = e.target && e.target.closest ? e.target.closest('button, a[href], summary, [role="button"], [role^="menuitem"]') : null; UI._lastDown = b ? { el: b, t: performance.now() } : null; }, { capture: true, passive: true });
+// キーボードで動いている時（:focus-visible）。古いブラウザは、わからないので false（前の動きのまま）
+function focusKb(el) { try { return !!(el && el.matches && el.matches(':focus-visible')); } catch (e) { return false; } }
+
+Object.assign(UI, {
+  // パネルの中で押した物を、少しの間だけ覚えておく（iPhone の Safari は、押してもボタンにフォーカスが行かないので）
+  focusHit(el) { const k = focusKeyOf(el); if (k && el.closest && el.closest('#sheet-body')) UI._fHit = { k, t: performance.now() }; },
+  // render の前：いまパネルの中のどこにいるか
+  focusBefore(body) {
+    const a = document.activeElement, h = UI._fHit; UI._fHit = null; // 押した物は、1回の作り直しにだけ使う
+    if (a && body.contains(a)) return focusKeyOf(a) || '';
+    if (h && performance.now() - h.t < 1500) return h.k;
+    return null; // パネルの外にいる（景色・メニュー・見出し）。何もしない
+  },
+  // render のあと：見出しへ、または同じボタンへ
+  focusAfter(body, key) {
+    if ($('#sheet').hidden || !$('#modal').hidden) { UI._fHead = false; UI._fBack = null; return; }
+    if (UI._fHead) { UI._fHead = false; UI._fBack = null; if (!focusTyping()) focusSoft($('#sheet-title')); return; }
+    if (UI._fBack !== undefined && UI._fBack !== null) { const k = UI._fBack; UI._fBack = null; if (!focusSoft(focusFind(body, k))) focusSoft($('#sheet-title')); return; }
+    if (key === null || key === undefined) return;
+    if (!focusSoft(focusFind(body, key))) focusSoft($('#sheet-title'));
+  },
+  // パネルを開く時：開いたボタンを覚え、見出しへ（ほかのパネルの上に重ねる時は、戻る時のために、押した物も覚える）
+  focusOpen(push) {
+    const a = document.activeElement, sh = $('#sheet');
+    if (push && UI.cur) UI.cur.fKey = focusKeyOf(a && sh.contains(a) ? a : null) || (UI._fHit && performance.now() - UI._fHit.t < 1500 ? UI._fHit.k : null);
+    const o = focusOpener(a, sh);
+    if (o) UI._fOpener = o;
+    else if (sh.hidden) UI._fOpener = null;
+    UI._fHit = null; UI._fHead = true;
+  },
+  focusBack(prev) { UI._fBack = prev && prev.fKey ? prev.fKey : null; if (!UI._fBack) UI._fHead = true; },
+  // パネルを閉じた時：フォーカスがパネルの中か、どこにもない時だけ、開いたボタンへ戻す
+  focusClose() {
+    const o = UI._fOpener, a = document.activeElement; UI._fOpener = null; UI._fHead = false; UI._fBack = null;
+    if (!o || !o.isConnected || !o.getClientRects().length || o.closest('[inert]')) return;
+    if (!a || a === document.body || $('#sheet').contains(a)) focusSoft(o);
+  },
+  // お話の窓：後ろを inert に（窓より上に重なる物と、拡大の札・読み込みの画面は、そのまま）
+  modalOpenA11y(wasHidden) {
+    const card = $('#modal-card');
+    if (wasHidden) {
+      UI._mOpener = focusOpener(document.activeElement, $('#modal'));
+      // #modal から body までさかのぼり、それぞれの段の「きょうだい」を inert に（#modal は #app の中にある。appStage）
+      UI._mInert = [];
+      for (let n = $('#modal'); n && n.parentElement && n !== document.body; n = n.parentElement) {
+        for (const el of n.parentElement.children) {
+          if (el === n || el.id === 'zoom-note' || el.id === 'loading' || el.inert || /^(SCRIPT|STYLE|svg|LINK|META)$/i.test(el.tagName)) continue;
+          if (n.id === 'modal') { const z = parseInt(getComputedStyle(el).zIndex, 10); if (z > 10) continue; } // #modal（z-index 10）より上に重なる物は、そのまま
+          el.inert = true; UI._mInert.push(el);
+        }
+      }
+    }
+    // 窓の名前：はじめの見出し（話す人の名前、カードの帯）
+    const h = card.querySelector('h2, h3, .dialog-who strong, .kcard-band');
+    if (h) { if (!h.id) h.id = 'modal-h'; card.setAttribute('aria-labelledby', h.id); } else card.removeAttribute('aria-labelledby');
+    if (!card.contains(document.activeElement)) focusSoft(card);
+  },
+  modalCloseA11y() {
+    const list = UI._mInert || []; UI._mInert = null;
+    for (const el of list) el.inert = false;
+    const o = UI._mOpener, a = document.activeElement; UI._mOpener = null;
+    if (!list.length) return;
+    if (a && a !== document.body && !$('#modal').contains(a)) return; // ほかの所へ、もう移っている
+    if (o && o.isConnected && o.getClientRects().length && !o.closest('[inert]') && focusSoft(o)) return;
+    if (!$('#sheet').hidden) focusSoft($('#sheet-title')); // 開いたボタンが作り直されて、もうない時は、パネルの見出しへ
+  },
+
+  /* 近くにいる子の一覧（1秒に1回だけ見直す。変わった時だけ書きかえる。中にフォーカスがある間は、書きかえない） */
+  nearTick() {
+    const now = performance.now(); if (now - (UI._nearAt || 0) < 1000) return; UI._nearAt = now;
+    const sec = $('#near'); if (!sec || $('#hud').hidden) return;
+    if (sec.contains(document.activeElement)) return;
+    const P = ACT.player; let list = [];
+    if (P && !OCHA.on && !SLSV.on && !CAM.nagame && !UI.rest) {
+      list = ACT.animals.filter((e) => e.m && e.m.root.visible !== false && Math.hypot(e.x - P.x, e.z - P.z) < 14)
+        .map((e) => ({ e, d: Math.hypot(e.x - P.x, e.z - P.z) })).sort((a, b) => a.d - b.d).slice(0, 8);
+    }
+    // 書きかえるのは、出入りのあった子と、「すぐそば」が変わった子だけ。並びは来た順のまま（読み上げの読む場所が、動かないように）
+    const ul = $('#near-list'), want = new Map(list.map((x) => [String(x.e.a.id), x]));
+    for (const li of [...ul.children]) if (!want.has(li.dataset.id)) li.remove();
+    const have = new Set([...ul.children].map((li) => li.dataset.id));
+    for (const [id, { e, d }] of want) {
+      const a = e.a, q = !!(a.quarantine && G.turn < a.quarantine);
+      const sub = `（${SPECIES[a.sp].name}${q ? '・検疫中' : ''}${d < 3 ? '・すぐそば' : ''}）`;
+      if (have.has(id)) { const sp = ul.querySelector(`li[data-id="${CSS.escape(id)}"] .near-sp`); if (sp && sp.textContent !== sub) sp.textContent = sub; continue; }
+      const li = document.createElement('li'); li.dataset.id = id;
+      li.innerHTML = `<button type="button" data-near="${esc(id)}">${esc(a.name)}<span class="near-sp">${esc(sub)}</span></button>`;
+      ul.appendChild(li);
+    }
+    $('#near-empty').hidden = ul.children.length > 0;
+  },
+  nearPress(id) {
+    const e = ACT.animals.find((x) => String(x.a.id) === String(id)); if (!e) return;
+    UI.tapAnimal(e);
+    if (!$('#peek').hidden) focusSoft($('#pk-main'));
+  },
+});
+// 近くにいる子のボタン
+document.addEventListener('click', (ev) => { const b = ev.target && ev.target.closest && ev.target.closest('#near [data-near]'); if (b) { ev.preventDefault(); UI.nearPress(b.dataset.near); } });
 /* =========================================================
    起動とループ
    ========================================================= */
@@ -30565,7 +30747,7 @@ function logErr(err, where) { ERRLOG.push({ t: new Date().toISOString(), m: Stri
 window.addEventListener('unhandledrejection', (e) => { const r = e && e.reason; ERRLOG.push({ t: new Date().toISOString(), m: String((r && (r.message || r.code)) || r).slice(0, 200), at: 'promise' }); if (ERRLOG.length > 10) ERRLOG.shift(); });
 // かるい表示：画素を減らし、影を消す
 // 字の大きさ（0.9.46）：style.css の --fs-* をまとめて 1.15 倍に
-function applyTextSize() { document.body.classList.toggle('text-l', !!(G && G.settings && G.settings.textSize === 'l')); }
+function applyTextSize() { const t = G && G.settings && G.settings.textSize; document.body.classList.toggle('text-l', t === 'l'); document.body.classList.toggle('text-xl', t === 'xl'); } // 「とても大きめ」（xl）は段階4、2026-12-02
 function applyLite() {
   const lite = !!(G && G.settings && G.settings.lite) || window.HARU_LITE === 1; // HARU_LITE：止まった時の画面で「かるい表示で開く」を選んだ回（0.9.66）
   R.renderer.setPixelRatio(lite ? 1 : Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 1.6 : 2));
